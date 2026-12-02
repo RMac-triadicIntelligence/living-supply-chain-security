@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Restore the official Business Source License 1.1 text in `LICENSE`. The
+  Soulshine licensor and other parameters are unchanged. The alternative-
+  licensing contact paragraph moved to `LICENSE.README`.
+
 ## 1.1.3 — 2026-09-03
 
 Security patch release following the submitted v1.1.2 packages. Archive paths,
