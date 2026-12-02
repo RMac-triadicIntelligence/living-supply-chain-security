@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Licensing
+
+- Update the Business Source License 1.1 parameters: the Licensor is now
+  Rusty Williams McMurray (was Soulshine, a 501(c)(3) nonprofit). The Licensed
+  Work is `living-supply-chain-security`. Additional Use Grant remains None.
+  The Change Date is now 2030-12-01 (was 2030-09-02). The Change License
+  remains Apache License, Version 2.0.
+- Replace `LICENSE` with the official BUSL-1.1 text (the prior copy omitted
+  the standard Notice paragraph and added a custom contact paragraph).
+- Versions already published under the prior Soulshine BUSL-1.1 terms remain
+  available under those terms.
+
 ## 1.1.3 — 2026-09-03
 
 Security patch release following the submitted v1.1.2 packages. Archive paths,

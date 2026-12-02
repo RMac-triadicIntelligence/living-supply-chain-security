@@ -1,5 +1,11 @@
 # Release record — v1.1.3 / 2026-09-03
 
+A later commit updates the BUSL-1.1 parameters
+(Licensor: Rusty Williams McMurray; Change Date: 2030-12-01) and replaces
+LICENSE with the official license text. The 1.1.3 technical changes and the
+historical note below are unchanged. Versions already published under the
+prior Soulshine BUSL-1.1 terms remain available under those terms.
+
 Rusty Williams McMurray requested completion of two uploaded packages. Their ZIP
 bytes and internal file contents were identical. Both outputs contain the same
 v1.1.3 source; the Grok filename is retained as a requested file label.

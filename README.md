@@ -1,5 +1,7 @@
 # Living Supply-Chain Security v1.1.3
 
+[![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-blue.svg)](https://spdx.org/licenses/BUSL-1.1.html)
+
 **Release date: 2026-09-03**
 
 An executable reference for an enforcement layer around systems that update
@@ -74,18 +76,20 @@ A PASS is executable evidence for named cases, not production certification.
 
 ## License
 
-Business Source License 1.1. Non-production use is free — clone it, run the
-battery, reproduce the receipt, disable an enforcement line and watch it go red.
-All of that is permitted and encouraged, because a security claim you cannot
-check is worth nothing.
+[BUSL-1.1](https://spdx.org/licenses/BUSL-1.1.html) (Business Source License 1.1).
+Non-production use is free — clone it, run the battery, reproduce the receipt,
+disable an enforcement line and watch it go red. All of that is permitted and
+encouraged, because a security claim you cannot check is worth nothing.
 
-Production use requires a commercial license from the Licensor. On 2030-09-02
+Production use requires a commercial license from the Licensor. On 2030-12-01
 this work converts to the Apache License, Version 2.0.
 
-See `LICENSE`, `NOTICE`, and `ABOUT_SOULSHINE.md`. There are no per-file license
-headers: they would change hashes covered by `MANIFEST.sha256` and invalidate
-the reproduction record.
+See `LICENSE` and `NOTICE`. There are no per-file license headers: they would
+change hashes covered by `MANIFEST.sha256` and invalidate the reproduction
+record.
 
 Architecture, governing invariants, and paper: **Rusty Williams McMurray**.
-All rights held by **Soulshine**, a 501(c)(3) nonprofit (Tulsa, Oklahoma).
+Licensor: **Rusty Williams McMurray**. Versions already published under the
+prior BUSL-1.1 terms (Licensor: Soulshine; Change Date 2030-09-02) remain
+available under those terms.
 

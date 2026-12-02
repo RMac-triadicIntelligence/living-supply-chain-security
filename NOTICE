@@ -1,47 +1,37 @@
-LICENSED WORK: Living Supply-Chain Security Falsification Battery v1.1.3
-Copyright (c) 2026 Soulshine. All rights reserved.
+LICENSED WORK: living-supply-chain-security
+Copyright (c) 2026 Rusty Williams McMurray.
 
 Licensed under the Business Source License 1.1 (BUSL-1.1). See LICENSE.
 
 Non-production use is free — reading the source, running the test suites,
 reproducing the execution receipts, and independently verifying every claim
 made in this repository. Production use requires a commercial license from
-the Licensor. On 2030-09-02 this work converts to the Apache License,
+the Licensor. On 2030-12-01 this work converts to the Apache License,
 Version 2.0.
+
+Versions of this work already published under the prior BUSL-1.1 terms
+(Licensor: Soulshine, a 501(c)(3) nonprofit; Change Date: 2030-09-02) remain
+available under those terms.
 
 -----------------------------------------------------------------------------
 THE LICENSOR
 -----------------------------------------------------------------------------
 
-soulshine — (verb) the act of letting Jesus' light shine through you.
+The Licensor is Rusty Williams McMurray.
 
-Soulshine is a 501(c)(3) nonprofit based in Tulsa, Oklahoma. It is a Christian
-young adult ministry serving artists rather than athletes: a community-group
-and festival model built for high school, college, and young adult students in
-vocal, theater, band, orchestra, and audiovisual arts, structured after the
-Fellowship of Christian Athletes.
-
-Where most outreach ministries depend on solicited donations, Soulshine is
-designed to fund its own work in each market — through art shows, music
-festivals, theatrical productions, and annual awards events — supporting
-scholarships, community outreach, and music and arts education.
-
-Founding servant: Rusty W. McMurray.
-
-A fuller description is in ABOUT_SOULSHINE.md.
+ABOUT_SOULSHINE.md describes Soulshine, a 501(c)(3) nonprofit ministry in
+Tulsa, Oklahoma, founded by the author. Soulshine is not the Licensor of the
+current Licensed Work.
 
 -----------------------------------------------------------------------------
 RIGHTS AND AUTHORSHIP
 -----------------------------------------------------------------------------
 
-All rights in the Licensed Work are held by Soulshine. Research and technology
-developed under the Soulshine umbrella is owned by the nonprofit, and revenue
-from commercial licensing supports its charitable purpose.
+All rights in the Licensed Work are held by Rusty Williams McMurray.
 
 Authorship is recorded separately and is not affected by this. Architecture,
 governing invariants, and research direction are credited in AUTHORS.md.
-Authorship credit and ownership of rights are distinct: the credit belongs to
-the author, the rights belong to Soulshine.
+Authorship credit and ownership of rights are distinct.
 
 -----------------------------------------------------------------------------
 WHY THERE ARE NO PER-FILE LICENSE HEADERS
