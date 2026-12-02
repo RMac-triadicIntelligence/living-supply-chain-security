@@ -71,12 +71,6 @@ covers documentation, licensing files, and the retained submitted archive.
 
 ## Licensing
 
-This repository is licensed under the Business Source License 1.1
-(SPDX: BUSL-1.1). The Licensor is Rusty Williams McMurray. Additional Use
-Grant is None. The Change Date is 2030-12-01, and the Change License is
-Apache License, Version 2.0. See LICENSE and NOTICE.
-
-The v1.1.3 release as originally published on 2026-09-03 was licensed under
-BUSL-1.1 with Soulshine as Licensor and Change Date 2030-09-02. Copies of
-that published version remain available under those prior terms. AUTHORS.md
-identifies architectural attribution and the assistance used for this release.
+The supplied LICENSE and NOTICE are retained exactly. The release does not
+change their terms or resolve prior licensing provenance. AUTHORS.md identifies
+architectural attribution and the assistance used for this release.
