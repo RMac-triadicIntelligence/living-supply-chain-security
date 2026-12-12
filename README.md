@@ -8,6 +8,12 @@ their own state, configuration, or capability inventory.
 **The rule:** a system may propose a change. Commitment requires an external
 signed authorization bound to that exact transition.
 
+**Where this applies.** Any system that updates its own state, configuration,
+or capability inventory, including self-modifying and self-improving AI
+agents. The same property is discussed under other names: external
+authorization, non-self-authorization, propose ≠ authorize, and separation of
+proposal from approval.
+
 v1.1.3 is the security patch release following the reviewed v1.1.2. It closes
 the custom-byte-conversion bypass and records its own 117-test execution receipt.
 The submitted v1.1.2 ZIP and its 111-test receipt are preserved byte-for-byte
@@ -71,6 +77,31 @@ hashes remain verifiable after a normal rerun.
 
 See docs/CLAIM_BOUNDARY.md for the tested API and deployment assumptions.
 A PASS is executable evidence for named cases, not production certification.
+
+## Related work and dates
+
+- 2026-01-13: the principle is stated in the TQNM paper in
+  [triadic-quantum-nonlinear-memory](https://github.com/RMac-triadicIntelligence/triadic-quantum-nonlinear-memory)
+  (`paper.txt`, unchanged since that day): "automation may recommend, never
+  authorize", and "a refusal to allow any component to self-authorize closure".
+- 2026-07-05: the original battery, v1, was frozen. `AUTHORS.md` has recorded
+  that date since this repository's first day. That package is not published
+  here.
+- 2026-09-03: this repository was first published. Its first commits, like the
+  January commit above, were made through GitHub's web interface and carry
+  GitHub's own signature and timestamp.
+
+Related work by others, by date of first posting:
+
+- 2026-07-14: Yang, "Self-Aware Recursively Self-Improving Agents for Personal
+  Singularity", arXiv:2607.12254.
+- 2026-07-30: Zhao and Zhao, "Code Is the Body: Agent-Owned Software Bodies
+  for Recursive Evolution and Descent" (OurArk), arXiv:2607.28691.
+- 2026-09-29: Zhu and Wang, "Authorization for Self-Modifying AI Agent
+  Populations: Conserving Authority across Replacement, Forking, and
+  Rollback", arXiv:2610.00347.
+
+This work was developed independently of all three.
 
 ## License
 

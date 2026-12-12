@@ -5,6 +5,11 @@
 - Restore the official Business Source License 1.1 text in `LICENSE`. The
   Soulshine licensor and other parameters are unchanged. The alternative-
   licensing contact paragraph moved to `LICENSE.README`.
+- README: add a "Where this applies" paragraph that names self-modifying and
+  self-improving AI agents and the other names the rule goes by, and a
+  "Related work and dates" section. Documentation only: no source, test,
+  receipt or report file changed. `MANIFEST.sha256` updated for `README.md`
+  and `CHANGELOG.md`.
 
 ## 1.1.3 — 2026-09-03
 
