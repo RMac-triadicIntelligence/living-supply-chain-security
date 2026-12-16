@@ -1,7 +1,7 @@
 {
-  "python": "3.12.13",
+  "python": "3.12.16",
   "cryptography": "46.0.0",
-  "tested_core_sha256": "a84fdb8e8b8a892566ad8d41fbd3a3a4abac6559ffe9e66fc1f8b35e51c15178",
+  "tested_core_sha256": "80cfa5728e067e5f709eaf8a200596387782e34b44bd556b15de9015895057c3",
   "tests": 6,
   "passed": 6,
   "failed": 0,

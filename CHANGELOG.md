@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.2.1 — 2026-12-16
+
+Patch release (TQNM Lab decision D-012, Rusty Williams McMurray: "yes" to the
+seat recommendation, 2026-12-16). Builds on 1.2.0.
+
+### Fixed
+
+- The D-008 history-position check could be passed by proposal position fields
+  (predecessor_sequence / predecessor_record_hash) that are int/str subclasses
+  whose __eq__/__ne__ answer inconsistently: a held authorization issued at
+  state A committed after A -> B -> A. Commit now captures the proposal's and
+  the envelope's position fields once as built-in values (canonical JSON
+  round-trip, as the mutation snapshot does) before any comparison, and refuses
+  a position that is not a plain integer and a plain sha256 string.
+  Threat model: caller-supplied Python objects reaching commit in the same
+  process, as for probes A3/A4.
+
+### Added
+
+- Five tests in tests/test_position_capture.py: 133 tests total.
+
+## 1.2.0 — 2026-12-15
+
+Design change (TQNM Lab decision D-008, Rusty Williams McMurray: "Not intended;
+redesign to bind auth to history position."). Builds on 1.1.4.
+
+### Fixed
+
+- A held, unused authorization no longer commits after the state moves on and is
+  restored (A -> B -> A, probe T5). Commit refuses "authorization bound to a
+  different history position".
+
+### Changed (public API)
+
+- MutationProposal and AuthorizationEnvelope gain predecessor_sequence and
+  predecessor_record_hash (defaults -1 and "", which never match a live engine).
+  Both are in the proposal digest and the signed envelope body.
+- MinatoAuthority.issue copies the position from the proposal and signs schema
+  minato/transition/v2. v1 envelopes are refused.
+- New constants AUTHORIZATION_SCHEMA and GENESIS_RECORD_HASH.
+
+### Added
+
+- Seven tests in tests/test_history_binding.py: 128 tests total.
+- Mutation M14 (history-position check removed): 14 mutation targets total.
+- docs/DESIGN_HISTORY_BINDING.md; claim boundary updated.
+
 ## 1.1.4 — 2026-12-15
 
 Patch release (TQNM Lab decision D-007, Rusty Williams McMurray: "Fix in patch release.").

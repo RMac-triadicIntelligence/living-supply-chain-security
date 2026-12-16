@@ -1,3 +1,36 @@
+# Release record — v1.2.1 / 2026-12-16
+
+Rusty Williams McMurray decided on 2026-12-16 (TQNM Lab decision D-012): "yes"
+to the seat recommendation to extend the D-007 plain-data capture to the
+proposal/envelope position fields and add a regression. The TQNM Lab probe the
+same day showed that on v1.2.0 a held authorization issued at state A committed
+after A -> B -> A when the proposal's position fields were int/str subclasses
+whose comparisons answer inconsistently.
+
+## Changes
+
+- Commit captures the proposal's and envelope's position fields once as
+  built-in values before comparing them; a non-plain position is refused.
+- Five position-capture tests (133 tests). Mutation targets unchanged (14).
+- Version 1.2.1 (patch: no public API change); receipt, validation record,
+  reports and manifests regenerated.
+
+# Release record — v1.2.0 / 2026-12-15
+
+Rusty Williams McMurray decided on 2026-12-15 (TQNM Lab decision D-008): "Not
+intended; redesign to bind auth to history position." Probe T5 showed that an
+unused authorization survived A -> B -> A and still committed.
+
+## Changes
+
+- Proposals and authorization envelopes carry the history position at issuance
+  (record count and last record hash); commit refuses unless both equal the live
+  head. Envelope schema minato/transition/v2.
+- Seven history-binding tests (128 tests) and mutation M14 (14 targets).
+- Version 1.2.0 (minor: public dataclass fields and signed body changed);
+  receipt, validation record, reports and manifests regenerated.
+- Design note: docs/DESIGN_HISTORY_BINDING.md.
+
 # Release record — v1.1.4 / 2026-12-15
 
 Rusty Williams McMurray decided on 2026-12-15 (TQNM Lab decision D-007): "Fix in

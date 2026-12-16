@@ -65,7 +65,9 @@
         "test_minato_binding.MinatoBindingTests.test_valid_exact_binding_commits",
         "test_minato_binding.MinatoBindingTests.test_same_nonce_concurrency_allows_exactly_one_commit",
         "test_minato_binding.MinatoBindingTests.test_cross_organism_replay_is_rejected",
-        "test_mapping_snapshot.MappingSnapshotTests.test_signed_value_lands_when_mapping_scripts_another"
+        "test_mapping_snapshot.MappingSnapshotTests.test_signed_value_lands_when_mapping_scripts_another",
+        "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored",
+        "test_history_binding.HistoryBindingTests.test_envelope_position_must_match_the_proposal"
       ]
     },
     {
@@ -105,7 +107,8 @@
         "test_lineage_rollback.LineageRollbackTests.test_compensating_transition_preserves_original_record",
         "test_lineage_rollback.LineageRollbackTests.test_descendant_impact_identifies_later_states",
         "test_temporal_bom.TemporalBomTests.test_current_bom_preserves_every_record_after_rollback",
-        "test_temporal_bom.TemporalBomTests.test_genesis_sequence_remains_available_after_return_to_genesis"
+        "test_temporal_bom.TemporalBomTests.test_genesis_sequence_remains_available_after_return_to_genesis",
+        "test_history_binding.HistoryBindingTests.test_authorized_restore_then_fresh_authorization_commits"
       ]
     },
     {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run thirteen bounded mutations on disposable copies of v1.1.4."""
+"""Run fourteen bounded mutations on disposable copies of v1.2.1."""
 from __future__ import annotations
 
 import hashlib
@@ -104,6 +104,12 @@ MUTATIONS = (
         "proposal = replace(proposal, mutation=_mutation_snapshot(proposal.mutation))",
         "pass  # mutation: read the caller's mapping directly",
         "test_mapping_snapshot.MappingSnapshotTests.test_a3_scripted_mapping_cannot_write_an_organ_entry",
+    ),
+    (
+        "M14", "history-position binding removed (D-008 reverted)",
+        "if proposal.predecessor_sequence != head_sequence or proposal.predecessor_record_hash != head_hash:",
+        "if False and (proposal.predecessor_sequence != head_sequence or proposal.predecessor_record_hash != head_hash):",
+        "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored",
     ),
 )
 

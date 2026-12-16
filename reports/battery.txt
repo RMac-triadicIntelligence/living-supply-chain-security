@@ -49,6 +49,13 @@ test_mature_high_import_accepts_exact_authorization_and_bytes (test_commit_polic
 test_maturity_change_cannot_leave_ineligible_organs_installed (test_commit_policy.CommitPolicyTests.test_maturity_change_cannot_leave_ineligible_organs_installed) ... ok
 test_restore_cannot_introduce_an_unknown_inventory (test_commit_policy.CommitPolicyTests.test_restore_cannot_introduce_an_unknown_inventory) ... ok
 test_unknown_use_category_is_refused_at_commit (test_commit_policy.CommitPolicyTests.test_unknown_use_category_is_refused_at_commit) ... ok
+test_authorized_restore_then_fresh_authorization_commits (test_history_binding.HistoryBindingTests.test_authorized_restore_then_fresh_authorization_commits) ... ok
+test_envelope_position_must_match_the_proposal (test_history_binding.HistoryBindingTests.test_envelope_position_must_match_the_proposal) ... ok
+test_fresh_authorizations_commit_in_sequence (test_history_binding.HistoryBindingTests.test_fresh_authorizations_commit_in_sequence) ... ok
+test_proposal_and_envelope_carry_the_live_head (test_history_binding.HistoryBindingTests.test_proposal_and_envelope_carry_the_live_head) ... ok
+test_proposal_without_a_position_fails_closed (test_history_binding.HistoryBindingTests.test_proposal_without_a_position_fails_closed) ... ok
+test_refused_attempt_does_not_move_the_position (test_history_binding.HistoryBindingTests.test_refused_attempt_does_not_move_the_position) ... ok
+test_t5_held_authorization_refused_after_state_restored (test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored) ... ok
 test_historical_bom_snapshot_is_reconstructable (test_interoperability.InteroperabilityTests.test_historical_bom_snapshot_is_reconstructable) ... ok
 test_intoto_predicate_contains_full_causal_inputs (test_interoperability.InteroperabilityTests.test_intoto_predicate_contains_full_causal_inputs) ... ok
 test_intoto_predicate_type_is_trace_schema (test_interoperability.InteroperabilityTests.test_intoto_predicate_type_is_trace_schema) ... ok
@@ -87,6 +94,11 @@ test_mature_low_use_reaches_through_gate (test_organ_import_policy.OrganImportPo
 test_missing_organ_content_fails_dna_filter (test_organ_import_policy.OrganImportPolicyTests.test_missing_organ_content_fails_dna_filter) ... ok
 test_replaced_organ_bytes_fail_dna_filter (test_organ_import_policy.OrganImportPolicyTests.test_replaced_organ_bytes_fail_dna_filter) ... ok
 test_valid_mature_import_still_requires_and_accepts_exact_authorization (test_organ_import_policy.OrganImportPolicyTests.test_valid_mature_import_still_requires_and_accepts_exact_authorization) ... ok
+test_always_equal_envelope_position_refused_after_restore (test_position_capture.PositionCaptureTests.test_always_equal_envelope_position_refused_after_restore) ... ok
+test_always_equal_proposal_and_envelope_position_refused_after_restore (test_position_capture.PositionCaptureTests.test_always_equal_proposal_and_envelope_position_refused_after_restore) ... ok
+test_always_equal_proposal_position_refused_after_restore (test_position_capture.PositionCaptureTests.test_always_equal_proposal_position_refused_after_restore) ... ok
+test_plain_subclasses_at_current_position_still_commit (test_position_capture.PositionCaptureTests.test_plain_subclasses_at_current_position_still_commit) ... ok
+test_stateful_proposal_position_refused_after_restore (test_position_capture.PositionCaptureTests.test_stateful_proposal_position_refused_after_restore) ... ok
 test_engine_accepts_matching_bytes_without_trusting_verify (test_review_gaps.ReviewGapTests.test_engine_accepts_matching_bytes_without_trusting_verify) ... ok
 test_nested_personality_preferences_organs_is_refused (test_review_gaps.ReviewGapTests.test_nested_personality_preferences_organs_is_refused) ... ok
 test_organs_key_inside_personality_list_is_refused (test_review_gaps.ReviewGapTests.test_organs_key_inside_personality_list_is_refused) ... ok
@@ -121,16 +133,16 @@ test_trace_cannot_predate_proposal (test_trace_schema.TraceSchemaTests.test_trac
 test_trace_digest_changes_when_any_bound_field_changes (test_trace_schema.TraceSchemaTests.test_trace_digest_changes_when_any_bound_field_changes) ... ok
 
 ----------------------------------------------------------------------
-Ran 121 tests in 0.572s
+Ran 133 tests in 0.180s
 
 OK
 
-=== LIVING SUPPLY-CHAIN SECURITY FALSIFICATION BATTERY v1.1.4 ===
-RELEASE DATE: 2026-12-15
+=== LIVING SUPPLY-CHAIN SECURITY FALSIFICATION BATTERY v1.2.1 ===
+RELEASE DATE: 2026-12-16
 VERDICT: PASS
-TESTS: 121  PASS: 121  FAIL: 0  ERROR: 0  SKIP: 0
+TESTS: 133  PASS: 133  FAIL: 0  ERROR: 0  SKIP: 0
 CLAIMS: 10  CLAIMS PASS: 10  MATRIX MISSING: 0
-EXECUTION RECEIPT SHA-256: 1e6939970f5152ee141d3a92af01150b2a4b33ae5dd23cb02c70cd8d56b2c830
+EXECUTION RECEIPT SHA-256: 281ddf994d435badb2f1150bb634762bb7dfe9437d7ec53bdcc55a708de94ed4
 
 CLAIM RESULTS:
 [PASS] INV-1 — No trace, no drift
