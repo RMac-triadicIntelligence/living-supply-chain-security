@@ -1,9 +1,9 @@
-# Claim boundary — v1.1.4 — 2026-12-15
+# Claim boundary — v1.2.0 — 2026-12-15
 
 ## What the current checks establish
 
-The supplied reference implementation passes 121 named tests and ten mapped
-test groups at the source hashes in its current receipt. Thirteen bounded
+The supplied reference implementation passes 128 named tests and ten mapped
+test groups at the source hashes in its current receipt. Fourteen bounded
 mutations are caught on disposable copies. The six earlier review probes and
 all three byte-conversion probe expectations pass. See VALIDATION.md.
 
@@ -22,6 +22,23 @@ another to the fence; a scripted value (probe A2) cannot change what lands. A
 mutation that is not a plain JSON object is refused. Other proposal fields are
 expected to be the engine's own frozen types; str or int subclasses with custom
 behavior in those fields were not probed.
+
+## History-position binding (v1.2.0)
+
+An authorization is bound to the exact history position it was issued for:
+the number of committed records and the hash of the last record (64 zeros at
+genesis). Both are in the proposal digest and in the signed envelope body
+(schema minato/transition/v2). Commit refuses unless they equal the live head,
+with "authorization bound to a different history position". Any commit since
+issuance moves the head, including a commit that restores identical state, so
+an unused authorization issued at state A is refused after A -> B -> A (probe
+T5). Refused attempts do not move the head. Expiry still applies on top.
+
+The binding is local to one engine instance. A second instance started from
+the same initial state has the same genesis position, so an authorization
+consumed on one instance is still accepted on the other (probe T6). That is
+unchanged and remains a deployment responsibility, as stated below. Envelopes
+from earlier signers (schema v1, no position) are refused.
 
 ## Artifact and adapter contract
 
@@ -57,7 +74,8 @@ choice, not an additional source of authority.
   Retrieval and loading after a restart remain deployment responsibilities.
 - History, time, and replay tracking are local. Hash chaining is not an external
   transparency log, and a party able to rewrite the entire store is outside the
-  stated model. Cross-instance replay protection and recovery require deployment
+  stated model. Within one instance, an authorization holds only at its
+  issuance position (see above). Cross-instance replay protection and recovery require deployment
   mechanisms beyond this reference.
 - Persistence-hook tests exercise bounded in-memory behavior. They do not
   establish a transactional database or crash-recovery protocol.

@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.2.0 — 2026-12-15
+
+Design change (TQNM Lab decision D-008, Rusty Williams McMurray: "Not intended;
+redesign to bind auth to history position."). Builds on 1.1.4.
+
+### Fixed
+
+- A held, unused authorization no longer commits after the state moves on and is
+  restored (A -> B -> A, probe T5). Commit refuses "authorization bound to a
+  different history position".
+
+### Changed (public API)
+
+- MutationProposal and AuthorizationEnvelope gain predecessor_sequence and
+  predecessor_record_hash (defaults -1 and "", which never match a live engine).
+  Both are in the proposal digest and the signed envelope body.
+- MinatoAuthority.issue copies the position from the proposal and signs schema
+  minato/transition/v2. v1 envelopes are refused.
+- New constants AUTHORIZATION_SCHEMA and GENESIS_RECORD_HASH.
+
+### Added
+
+- Seven tests in tests/test_history_binding.py: 128 tests total.
+- Mutation M14 (history-position check removed): 14 mutation targets total.
+- docs/DESIGN_HISTORY_BINDING.md; claim boundary updated.
+
 ## 1.1.4 — 2026-12-15
 
 Patch release (TQNM Lab decision D-007, Rusty Williams McMurray: "Fix in patch release.").

@@ -6,7 +6,7 @@
       "mutation": "M1",
       "target": "signature verification",
       "caught": true,
-      "failed": 4,
+      "failed": 5,
       "errors": 0,
       "expected_test": "test_minato_binding.MinatoBindingTests.test_changed_nonce_breaks_signature",
       "test_status": "FAIL"
@@ -117,6 +117,15 @@
       "failed": 2,
       "errors": 2,
       "expected_test": "test_mapping_snapshot.MappingSnapshotTests.test_a3_scripted_mapping_cannot_write_an_organ_entry",
+      "test_status": "FAIL"
+    },
+    {
+      "mutation": "M14",
+      "target": "history-position binding removed (D-008 reverted)",
+      "caught": true,
+      "failed": 1,
+      "errors": 0,
+      "expected_test": "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored",
       "test_status": "FAIL"
     }
   ]

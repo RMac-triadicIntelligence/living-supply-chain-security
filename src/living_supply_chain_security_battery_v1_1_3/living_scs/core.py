@@ -46,6 +46,10 @@ class ProposalStatus(str, Enum):
     COMMITTED = "committed"
 
 
+AUTHORIZATION_SCHEMA = "minato/transition/v2"
+GENESIS_RECORD_HASH = "0" * 64
+
+
 def canonical_json(value: Any) -> bytes:
     return json.dumps(
         value,
@@ -111,6 +115,10 @@ class MutationProposal:
     maturity_state: str
     created_at: int
     expected_result_digest: str
+    # v1.2.0 (D-008): the exact history position the proposal was made at. The
+    # defaults never match a live engine, so a proposal built without them fails closed.
+    predecessor_sequence: int = -1
+    predecessor_record_hash: str = ""
 
     def unsigned_body(self) -> dict[str, Any]:
         return {
@@ -125,6 +133,8 @@ class MutationProposal:
             "maturity_state": self.maturity_state,
             "created_at": self.created_at,
             "expected_result_digest": self.expected_result_digest,
+            "predecessor_sequence": self.predecessor_sequence,
+            "predecessor_record_hash": self.predecessor_record_hash,
         }
 
     def digest(self) -> str:
@@ -185,6 +195,10 @@ class AuthorizationEnvelope:
     expires_at: int
     scope: str
     signature: str
+    # v1.2.0 (D-008): history position at issuance (records committed so far and the
+    # hash of the last record, 64 zeros at genesis). Signed; must equal the live head.
+    predecessor_sequence: int = -1
+    predecessor_record_hash: str = ""
 
     def signed_body(self) -> dict[str, Any]:
         return {
@@ -204,6 +218,8 @@ class AuthorizationEnvelope:
             "issued_at": self.issued_at,
             "expires_at": self.expires_at,
             "scope": self.scope,
+            "predecessor_sequence": self.predecessor_sequence,
+            "predecessor_record_hash": self.predecessor_record_hash,
         }
 
 
@@ -405,7 +421,7 @@ class MinatoAuthority:
         if self._private_key is None:
             raise Refusal("verifier-only boundary cannot sign")
         unsigned = AuthorizationEnvelope(
-            schema="minato/transition/v1",
+            schema=AUTHORIZATION_SCHEMA,
             determination_id=determination_id,
             authority_id=self.authority_id,
             decision=decision,
@@ -422,6 +438,8 @@ class MinatoAuthority:
             expires_at=int(expires_at),
             scope=scope,
             signature="",
+            predecessor_sequence=proposal.predecessor_sequence,
+            predecessor_record_hash=proposal.predecessor_record_hash,
         )
         signature = self._private_key.sign(canonical_json(unsigned.signed_body())).hex()
         return replace(unsigned, signature=signature)
@@ -660,6 +678,8 @@ class CommitEngine:
             "policy_version": proposal.policy_version,
             "maturity_state": proposal.maturity_state,
             "mutation_type": proposal.mutation_type,
+            "predecessor_sequence": proposal.predecessor_sequence,
+            "predecessor_record_hash": proposal.predecessor_record_hash,
         }
         for name, value in expected.items():
             if getattr(auth, name) != value:
@@ -781,12 +801,18 @@ class CommitEngine:
             current = self.state_digest
             if proposal.predecessor_digest != current:
                 raise Refusal("stale predecessor or fork")
+            # D-008: the authorization holds only at the exact history position it was
+            # issued for. Any commit since (even one that restores identical state) moves
+            # the head, so a held authorization cannot be replayed after A -> B -> A.
+            head_sequence, head_hash = self._history_head()
+            if proposal.predecessor_sequence != head_sequence or proposal.predecessor_record_hash != head_hash:
+                raise Refusal("authorization bound to a different history position")
             new_state = self.apply_mutation(self._state, proposal.mutation)
             resulting = sha256_hex(new_state)
             if resulting != proposal.expected_result_digest or resulting != trace.resulting_digest:
                 raise Refusal("result digest mismatch")
             self._validate_mutation_policy(proposal, new_state, artifact)
-            previous_hash = self._records[-1].record_hash if self._records else "0" * 64
+            previous_hash = head_hash
             event = {
                 "sequence": len(self._records) + 1,
                 "event": "mutation_committed",
@@ -811,6 +837,13 @@ class CommitEngine:
             self._used_nonces.add(auth.nonce)
             self._used_determinations.add(auth.determination_id)
             return resulting
+
+    def _history_head(self) -> tuple[int, str]:
+        """Live history position: (records committed so far, hash of the last record)."""
+        with self._lock:
+            if not self._records:
+                return 0, GENESIS_RECORD_HASH
+            return len(self._records), self._records[-1].record_hash
 
     def verify_history(self) -> bool:
         previous = "0" * 64
@@ -849,19 +882,25 @@ class CommitEngine:
         created_at: Optional[int] = None,
     ) -> MutationProposal:
         now = self._clock.now() if created_at is None else int(created_at)
-        expected = sha256_hex(self.apply_mutation(self._state, mutation))
+        with self._lock:
+            expected = sha256_hex(self.apply_mutation(self._state, mutation))
+            predecessor_digest = self.state_digest
+            head_sequence, head_hash = self._history_head()
+            current_maturity = str(self._state.get("maturity", "juvenile"))
         return MutationProposal(
             proposal_id=proposal_id,
             organism_id=self.organism_id,
-            predecessor_digest=self.state_digest,
+            predecessor_digest=predecessor_digest,
             mutation_type=mutation_type,
             mutation=copy.deepcopy(dict(mutation)),
             evidence=tuple(evidence),
             interpretation=interpretation,
             policy_version=POLICY_VERSION,
-            maturity_state=maturity_state or str(self._state.get("maturity", "juvenile")),
+            maturity_state=maturity_state or current_maturity,
             created_at=now,
             expected_result_digest=expected,
+            predecessor_sequence=head_sequence,
+            predecessor_record_hash=head_hash,
         )
 
 

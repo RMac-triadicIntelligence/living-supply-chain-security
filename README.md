@@ -1,4 +1,4 @@
-# Living Supply-Chain Security v1.1.4
+# Living Supply-Chain Security v1.2.0
 
 **Release date: 2026-12-15**
 
@@ -14,10 +14,17 @@ agents. The same property is discussed under other names: external
 authorization, non-self-authorization, propose ≠ authorize, and separation of
 proposal from approval.
 
-v1.1.4 is a patch release on v1.1.3. It closes the mapping re-read bypass found
+v1.2.0 adds history-position binding (TQNM Lab decision D-008): every proposal
+and authorization carries the record count and last record hash at issuance,
+and commit refuses unless both equal the live head, so a held authorization
+cannot be replayed after the state is restored (probe T5). The signed envelope
+schema is now minato/transition/v2; see docs/DESIGN_HISTORY_BINDING.md. It
+records its own 128-test execution receipt.
+
+v1.1.4 was a patch release on v1.1.3. It closes the mapping re-read bypass found
 by the TQNM Lab Das-catalog probes A3/A4: commit now captures the supplied
 mutation once as plain JSON data, and the digest check, apply step and policy
-fence read only that capture. It records its own 121-test execution receipt.
+fence read only that capture. It recorded a 121-test receipt.
 v1.1.3 was the security patch release following the reviewed v1.1.2; it closed
 the custom-byte-conversion bypass.
 The submitted v1.1.2 ZIP and its 111-test receipt are preserved byte-for-byte
@@ -25,6 +32,7 @@ under history/submitted-v1.1.2.zip.
 
 ## Security changes
 
+- Bind each authorization to its exact history position (v1.2.0).
 - Capture the supplied mutation once as plain JSON data inside the boundary (v1.1.4).
 - Capture immutable artifact data and hash plain bytes inside the enforcement boundary.
 - Refuse bytes subclasses and mutable buffers without invoking conversion hooks.
@@ -51,17 +59,17 @@ python tools/review_probes_v1_1_1.py .
 python tools/review_probe_byte_conversion.py .
 ~~~
 
-Expected results: 121/121 battery tests; 10/10 mapped groups; 13/13 mutation
+Expected results: 128/128 battery tests; 10/10 mapped groups; 14/14 mutation
 checks caught with baseline_unchanged true; 6/6 previous review probes;
 3/3 byte-conversion probe expectations met. All commands exit 0.
 
-**Claim coverage.** The claim-test matrix binds 57 of the 121 tests to the ten
-claim groups (58 matrix entries; one test backs two groups). The remaining 64 are regression and internal-consistency tests
+**Claim coverage.** The claim-test matrix binds 60 of the 128 tests to the ten
+claim groups (61 matrix entries; one test backs two groups). The remaining 68 are regression and internal-consistency tests
 that back no stated claim. They are not defects and they are not evidence for
 any claim group. To evaluate a specific property, read the tests the matrix
 names for it rather than the suite total.
 
-Package metadata and the current receipt identify v1.1.4. The battery directory
+Package metadata and the current receipt identify v1.2.0. The battery directory
 keeps its v1_1_3 name so that paths, tools and earlier reviews stay stable. Historical v1.1.2 references identify the retained predecessor.
 
 ## Package contents

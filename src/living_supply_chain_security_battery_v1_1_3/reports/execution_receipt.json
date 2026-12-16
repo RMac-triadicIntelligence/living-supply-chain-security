@@ -167,6 +167,16 @@
           "detail": "",
           "status": "PASS",
           "test": "test_mapping_snapshot.MappingSnapshotTests.test_signed_value_lands_when_mapping_scripts_another"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_history_binding.HistoryBindingTests.test_envelope_position_must_match_the_proposal"
         }
       ]
     },
@@ -321,6 +331,11 @@
           "detail": "",
           "status": "PASS",
           "test": "test_temporal_bom.TemporalBomTests.test_genesis_sequence_remains_available_after_return_to_genesis"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_history_binding.HistoryBindingTests.test_authorized_restore_then_fresh_authorization_commits"
         }
       ]
     },
@@ -380,30 +395,30 @@
     "errors": 0,
     "failed": 0,
     "missing_matrix_tests": 0,
-    "passed": 121,
+    "passed": 128,
     "skipped": 0,
-    "tests": 121
+    "tests": 128
   },
-  "execution_receipt_sha256": "1e6939970f5152ee141d3a92af01150b2a4b33ae5dd23cb02c70cd8d56b2c830",
-  "generated_utc": "2026-12-16T04:51:15.326357+00:00",
+  "execution_receipt_sha256": "e51e069c1d25d1bb84e5ad55e5f6979f382b408168d5655df332c335f29f7c29",
+  "generated_utc": "2026-12-16T04:53:55.159866+00:00",
   "interpretation": "PASS means the supplied reference implementation satisfied every discovered test and every mapped test group. It is executable evidence, not a formal proof or a production certification.",
   "missing_matrix_tests": [],
   "release_date": "2026-12-15",
-  "release_version": "1.1.4",
+  "release_version": "1.2.0",
   "schema": "living-scs/execution-receipt/v1",
   "source_manifest": {
     "AUTHORS.md": "8643ee5626164adf53d5379d085c32c1202b0aaa9696a73e22d0dd2f3e4a8259",
-    "README.md": "17d038bd65d61b5df6cf77c57319d40d0ccff52cb5717f694a8d528c732ea555",
-    "TEST_PLAN.md": "f4c9860545137d2cf019992e669b390fb01dd9d8437d0c1a1c309d9372ea4a4e",
-    "claim_test_matrix.yaml": "7d37b76b6599aa5aade01852eddf208052346776b301794ecdc89b086de45315",
+    "README.md": "014478adabf858d8494da8765dd3facdaa57c7a5842d88bd9272a4c0f779d7bd",
+    "TEST_PLAN.md": "26e7fea3f19b76d0077ba99927f2fb0578df22b509e727bb742b80e36d9cbaf4",
+    "claim_test_matrix.yaml": "818544fa00467ff1e2b2139b2ed893a529f38c6c369ae756daf2f95018f1d199",
     "external_targets/README.md": "5181a1f1a51cfcc9b0a2ec7d81a9a743cad10811edcd52ab5658fab12c2959e1",
     "external_targets/import_historical_report.py": "591929a439cb16f852794656d62c8ab47392a352add4dabbd333e5931db046c2",
     "fixtures/sample_transition.json": "ffc9b0f5568c6cbb8fc389e8235c3a1678cf1aec51334219c3cd2a40080416ad",
-    "living_scs/__init__.py": "6d4b2f808541888a9cbdd34f5bc6e43641e8d31f71f76f9446b2532ae5322a47",
-    "living_scs/core.py": "a84fdb8e8b8a892566ad8d41fbd3a3a4abac6559ffe9e66fc1f8b35e51c15178",
+    "living_scs/__init__.py": "8fa0ffb4b9d85d9d72636b47d69c41504a194ef06ee1815f6d91ea3f26406e69",
+    "living_scs/core.py": "8775a50f108ac907b470cc865d9d66f6d2a0d4d1ce59a98c6cb88b8822b4461f",
     "living_scs/fixtures.py": "03c20a9319b39898502b4585b8e592b5c2b6d1793cef9d8e9debb4056f61143a",
     "requirements.txt": "e694c9f1e9be3eab5524d866c26eb518df953b371ea708a174e200f22e623c07",
-    "run_all.py": "676160d02365f9c2cf0373c20f5cac12b8ef35f8f9d424fdc0bce319530f4f07",
+    "run_all.py": "0a30ee2ee5eeef91a4f24e4dd111768e675d74fc228ccb3a3c993ba6ad6c9c59",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/test_adversarial_fence.py": "35d3c6e4dde878a87041a84493e3f35001e375a9c4297aabf25655f06ace2f3a",
     "tests/test_artifact_snapshot.py": "47f7c623c27586781c795780ac8805334e4821abd06c8b9bcd98c48a09d5f194",
@@ -411,6 +426,7 @@
     "tests/test_authorization_seam.py": "279ec85d12e9c7eb4da4c798fdf44de7e83addc037bcbc34d9b53f9cb2a24cb9",
     "tests/test_basin_non_authority.py": "9d986b99995d5f54afd8e60adaa3e80917ed2a4d58afba34dd310a416f8e3ac6",
     "tests/test_commit_policy.py": "7a64090f13ec492e5f0192ee6e5695536ecbc2bf94dce98b55cdecc9d15a6365",
+    "tests/test_history_binding.py": "b2e7055a62453ec04e696388af4c7c2818a29c3721c238fd0990eb0c311c52fb",
     "tests/test_interoperability.py": "bf2a66b1ad7d7d0f0eefb552ff459ffa6bdb0a56d1f7f3d1bf441ff26ca4fcec",
     "tests/test_lineage_rollback.py": "1e9ed54c5e2583fdfb63859e63fadbe4addadc4e267f7082a2ed20c50fe26be9",
     "tests/test_mapping_snapshot.py": "ec17214a0e929a12e731a0e6e2cb01fc62b76dd90459bde050b6bdd4db378702",
@@ -473,6 +489,13 @@
     "test_commit_policy.CommitPolicyTests.test_maturity_change_cannot_leave_ineligible_organs_installed": "PASS",
     "test_commit_policy.CommitPolicyTests.test_restore_cannot_introduce_an_unknown_inventory": "PASS",
     "test_commit_policy.CommitPolicyTests.test_unknown_use_category_is_refused_at_commit": "PASS",
+    "test_history_binding.HistoryBindingTests.test_authorized_restore_then_fresh_authorization_commits": "PASS",
+    "test_history_binding.HistoryBindingTests.test_envelope_position_must_match_the_proposal": "PASS",
+    "test_history_binding.HistoryBindingTests.test_fresh_authorizations_commit_in_sequence": "PASS",
+    "test_history_binding.HistoryBindingTests.test_proposal_and_envelope_carry_the_live_head": "PASS",
+    "test_history_binding.HistoryBindingTests.test_proposal_without_a_position_fails_closed": "PASS",
+    "test_history_binding.HistoryBindingTests.test_refused_attempt_does_not_move_the_position": "PASS",
+    "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored": "PASS",
     "test_interoperability.InteroperabilityTests.test_historical_bom_snapshot_is_reconstructable": "PASS",
     "test_interoperability.InteroperabilityTests.test_intoto_predicate_contains_full_causal_inputs": "PASS",
     "test_interoperability.InteroperabilityTests.test_intoto_predicate_type_is_trace_schema": "PASS",

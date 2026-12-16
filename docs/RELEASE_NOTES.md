@@ -1,3 +1,19 @@
+# Release record — v1.2.0 / 2026-12-15
+
+Rusty Williams McMurray decided on 2026-12-15 (TQNM Lab decision D-008): "Not
+intended; redesign to bind auth to history position." Probe T5 showed that an
+unused authorization survived A -> B -> A and still committed.
+
+## Changes
+
+- Proposals and authorization envelopes carry the history position at issuance
+  (record count and last record hash); commit refuses unless both equal the live
+  head. Envelope schema minato/transition/v2.
+- Seven history-binding tests (128 tests) and mutation M14 (14 targets).
+- Version 1.2.0 (minor: public dataclass fields and signed body changed);
+  receipt, validation record, reports and manifests regenerated.
+- Design note: docs/DESIGN_HISTORY_BINDING.md.
+
 # Release record — v1.1.4 / 2026-12-15
 
 Rusty Williams McMurray decided on 2026-12-15 (TQNM Lab decision D-007): "Fix in

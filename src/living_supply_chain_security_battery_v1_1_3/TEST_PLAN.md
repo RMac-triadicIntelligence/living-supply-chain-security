@@ -1,10 +1,12 @@
-# Claim-facing test plan — v1.1.4 — 2026-12-15
+# Claim-facing test plan — v1.2.0 — 2026-12-15
 
-The active suite contains 121 tests: the submitted 111, six artifact snapshot
-regressions (v1.1.3), and four mutation snapshot regressions (v1.1.4). The
+The active suite contains 128 tests: the submitted 111, six artifact snapshot
+regressions (v1.1.3), four mutation snapshot regressions (v1.1.4), and seven
+history-position binding tests (v1.2.0). The
 original ten claim groups are retained. The v1.1.3 tests and the v1.1.4 A3/A4
 tests are mapped to MATURITY-IMPORT; the v1.1.4 signed-value test is mapped to
-MINATO-BINDING.
+MINATO-BINDING. Of the v1.2.0 tests, the T5 and envelope-position tests are mapped
+to MINATO-BINDING and the restore-then-fresh test to CAUSAL-LINEAGE.
 
 ## Mutation snapshot (v1.1.4, D-007)
 
@@ -14,6 +16,18 @@ MINATO-BINDING.
 - A mapping that scripts a different value on read cannot change what lands;
   the signed value is applied.
 - A mutation that is not plain JSON data is refused before any state change.
+
+## History-position binding (v1.2.0, D-008)
+
+- T5: an unused, unexpired authorization issued at state A is refused after
+  A -> B -> A, although the state digest matches again.
+- Freshly issued authorizations still commit, one per step, across a chain.
+- After an authorized restore, an authorization issued at the new head commits.
+- A refused attempt does not move the history position.
+- Proposals and envelopes carry the live head (record count, last record hash).
+- An envelope whose signed position differs from the proposal is refused; an
+  unsigned edit of the position breaks the signature.
+- A proposal built without a position fails closed.
 
 ## Artifact boundary
 
@@ -35,9 +49,10 @@ sequence-based temporal BOM exports.
 
 ## Supplementary checks
 
-Thirteen bounded mutations include the original nine plus restoration of unsafe
+Fourteen bounded mutations include the original nine plus restoration of unsafe
 byte conversion, delegation to supplied artifact verification, removal of
-the recursive protected-name scan, and (v1.1.4) removal of the mutation snapshot. Each must trigger its named failing test.
+the recursive protected-name scan, (v1.1.4) removal of the mutation snapshot, and (v1.2.0) removal of the
+history-position check. Each must trigger its named failing test.
 The tool treats named FAIL and ERROR outcomes as caught.
 
 The six original reviewer probes and the three byte-conversion cases also run

@@ -6,13 +6,13 @@ test_overridden_verify_cannot_approve_mismatched_bytes (__main__.main.<locals>.R
 test_valid_artifact_is_accepted (__main__.main.<locals>.ReviewProbes.test_valid_artifact_is_accepted) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.019s
+Ran 6 tests in 0.008s
 
 OK
 {
   "python": "3.12.13",
   "cryptography": "46.0.0",
-  "tested_core_sha256": "a84fdb8e8b8a892566ad8d41fbd3a3a4abac6559ffe9e66fc1f8b35e51c15178",
+  "tested_core_sha256": "8775a50f108ac907b470cc865d9d66f6d2a0d4d1ce59a98c6cb88b8822b4461f",
   "tests": 6,
   "passed": 6,
   "failed": 0,
