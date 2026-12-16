@@ -1,8 +1,19 @@
-# Claim-facing test plan — v1.1.3 — 2026-09-03
+# Claim-facing test plan — v1.1.4 — 2026-12-15
 
-The active suite contains 117 tests: the submitted 111 plus six artifact snapshot
-regressions. The original ten claim groups are retained. Six new tests are mapped
-to MATURITY-IMPORT.
+The active suite contains 121 tests: the submitted 111, six artifact snapshot
+regressions (v1.1.3), and four mutation snapshot regressions (v1.1.4). The
+original ten claim groups are retained. The v1.1.3 tests and the v1.1.4 A3/A4
+tests are mapped to MATURITY-IMPORT; the v1.1.4 signed-value test is mapped to
+MINATO-BINDING.
+
+## Mutation snapshot (v1.1.4, D-007)
+
+- A3: a signed generic set whose mapping answers op differently on a later read
+  cannot write an organ entry.
+- A4: the same trick cannot write maturity.
+- A mapping that scripts a different value on read cannot change what lands;
+  the signed value is applied.
+- A mutation that is not plain JSON data is refused before any state change.
 
 ## Artifact boundary
 
@@ -24,9 +35,9 @@ sequence-based temporal BOM exports.
 
 ## Supplementary checks
 
-Twelve bounded mutations include the original nine plus restoration of unsafe
-byte conversion, delegation to supplied artifact verification, and removal of
-the recursive protected-name scan. Each must trigger its named failing test.
+Thirteen bounded mutations include the original nine plus restoration of unsafe
+byte conversion, delegation to supplied artifact verification, removal of
+the recursive protected-name scan, and (v1.1.4) removal of the mutation snapshot. Each must trigger its named failing test.
 The tool treats named FAIL and ERROR outcomes as caught.
 
 The six original reviewer probes and the three byte-conversion cases also run

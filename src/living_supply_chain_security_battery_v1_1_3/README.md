@@ -1,12 +1,14 @@
-# Living Supply-Chain Security Falsification Battery v1.1.3
+# Living Supply-Chain Security Falsification Battery v1.1.4
 
-**Release date:** 2026-09-03  
+**Release date:** 2026-12-15  
 **Paper:** Living Supply-Chain Security for Persistent AI Organisms  
 **Principle:** proposals require external signed authorization before commitment.
 
-This release has 117 tests and ten mapped claim groups. It includes
-recursive inventory-name protections and an artifact snapshot boundary that
-hashes plain immutable bytes without supplied conversion or verification hooks.
+This release has 121 tests and ten mapped claim groups. It includes
+recursive inventory-name protections, an artifact snapshot boundary that
+hashes plain immutable bytes without supplied conversion or verification hooks,
+and (v1.1.4) a mutation snapshot: commit captures the supplied mutation once as
+plain JSON data and every later check reads only that capture.
 
 From this battery directory:
 
@@ -22,8 +24,8 @@ method is not invoked by those enforcement paths.
 
 Constructor authority pins, commit-time signed artifact binding, the policy
 identifier LIVING-SCS-POLICY-V1.1, and Living-AI-BOM sequence semantics are retained.
-The battery directory, package metadata, and receipt identify v1.1.3, released
-on 2026-09-03.
+Package metadata and the receipt identify v1.1.4, released on 2026-12-15.
+The battery directory name keeps its v1_1_3 suffix so paths stay stable.
 
 See the package-root docs for verification commands, the claim boundary, and
 current receipts. The submitted 111-test source is retained under root history.

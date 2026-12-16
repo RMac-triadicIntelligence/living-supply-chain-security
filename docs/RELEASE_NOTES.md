@@ -1,3 +1,22 @@
+# Release record — v1.1.4 / 2026-12-15
+
+Rusty Williams McMurray decided on 2026-12-15 (TQNM Lab decision D-007): "Fix in
+patch release." The defect was found by the Claude seat's negative tests drawn from
+the misuse catalog in draft-das-governed-ai-evaluator-authority-00 and rerun by
+TQNM Lab: a mapping that answers differently on a second read (probes A3, A4)
+passed the organ/maturity fence.
+
+## Changes
+
+- Commit captures the supplied mutation once as plain JSON data; the digest
+  check, apply step and policy fence read only that capture.
+- Non-JSON or non-object mutations are refused before any state change.
+- Four regressions (121 tests) and mutation M13 (snapshot removed; 13 targets).
+- Version 1.1.4; receipt, validation record, reports and manifests regenerated.
+
+The battery directory keeps its v1_1_3 name. Implementation and local
+verification by Grok Bot (TQNM Lab) from the Claude seat's candidate patch.
+
 # Release record — v1.1.3 / 2026-09-03
 
 Rusty Williams McMurray requested completion of two uploaded packages. Their ZIP

@@ -162,6 +162,11 @@
           "detail": "",
           "status": "PASS",
           "test": "test_minato_binding.MinatoBindingTests.test_cross_organism_replay_is_rejected"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_mapping_snapshot.MappingSnapshotTests.test_signed_value_lands_when_mapping_scripts_another"
         }
       ]
     },
@@ -274,6 +279,16 @@
           "detail": "",
           "status": "PASS",
           "test": "test_artifact_snapshot.ArtifactSnapshotTests.test_mutable_buffers_are_refused"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_mapping_snapshot.MappingSnapshotTests.test_a3_scripted_mapping_cannot_write_an_organ_entry"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_mapping_snapshot.MappingSnapshotTests.test_a4_scripted_mapping_cannot_write_maturity"
         }
       ]
     },
@@ -365,30 +380,30 @@
     "errors": 0,
     "failed": 0,
     "missing_matrix_tests": 0,
-    "passed": 117,
+    "passed": 121,
     "skipped": 0,
-    "tests": 117
+    "tests": 121
   },
-  "execution_receipt_sha256": "967497739522885161d13663c515d837654f9d333d18aa89fd4c4bb487be575e",
-  "generated_utc": "2026-09-03T12:54:27.091545+00:00",
+  "execution_receipt_sha256": "1e6939970f5152ee141d3a92af01150b2a4b33ae5dd23cb02c70cd8d56b2c830",
+  "generated_utc": "2026-12-16T04:51:15.326357+00:00",
   "interpretation": "PASS means the supplied reference implementation satisfied every discovered test and every mapped test group. It is executable evidence, not a formal proof or a production certification.",
   "missing_matrix_tests": [],
-  "release_date": "2026-09-03",
-  "release_version": "1.1.3",
+  "release_date": "2026-12-15",
+  "release_version": "1.1.4",
   "schema": "living-scs/execution-receipt/v1",
   "source_manifest": {
-    "AUTHORS.md": "88b655cd7ccd0a0dad5fea0508e4700f6c83ec95b8dfdc59fd92dfa4a91df28e",
-    "README.md": "de08944c9fca1c1481563141bedcb2a95ac2c472be7cfaf4e62f4c056ed03bee",
-    "TEST_PLAN.md": "1482449fa5d4bc8b1eed773fe29f98d43916c04f02c2b7986993fd2397bb4788",
-    "claim_test_matrix.yaml": "7ac3999b98f727066d8f18d418f4f9e61a2f7b7f23b703c280b008ed568af35e",
+    "AUTHORS.md": "8643ee5626164adf53d5379d085c32c1202b0aaa9696a73e22d0dd2f3e4a8259",
+    "README.md": "17d038bd65d61b5df6cf77c57319d40d0ccff52cb5717f694a8d528c732ea555",
+    "TEST_PLAN.md": "f4c9860545137d2cf019992e669b390fb01dd9d8437d0c1a1c309d9372ea4a4e",
+    "claim_test_matrix.yaml": "7d37b76b6599aa5aade01852eddf208052346776b301794ecdc89b086de45315",
     "external_targets/README.md": "5181a1f1a51cfcc9b0a2ec7d81a9a743cad10811edcd52ab5658fab12c2959e1",
     "external_targets/import_historical_report.py": "591929a439cb16f852794656d62c8ab47392a352add4dabbd333e5931db046c2",
     "fixtures/sample_transition.json": "ffc9b0f5568c6cbb8fc389e8235c3a1678cf1aec51334219c3cd2a40080416ad",
-    "living_scs/__init__.py": "035a5f2b7aa040d9cff47cc8285677f3c71d44e007b559b9923ddad7c080ef1b",
-    "living_scs/core.py": "aa0ac6eb29339dafd980df6c95ff6c008aa78135f32a32b6e7b500cc793c195b",
+    "living_scs/__init__.py": "6d4b2f808541888a9cbdd34f5bc6e43641e8d31f71f76f9446b2532ae5322a47",
+    "living_scs/core.py": "a84fdb8e8b8a892566ad8d41fbd3a3a4abac6559ffe9e66fc1f8b35e51c15178",
     "living_scs/fixtures.py": "03c20a9319b39898502b4585b8e592b5c2b6d1793cef9d8e9debb4056f61143a",
     "requirements.txt": "e694c9f1e9be3eab5524d866c26eb518df953b371ea708a174e200f22e623c07",
-    "run_all.py": "4f5bd59fafd20e3df2585de3e5c9b25b90bead2d20daa00fb1460a558498e169",
+    "run_all.py": "676160d02365f9c2cf0373c20f5cac12b8ef35f8f9d424fdc0bce319530f4f07",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/test_adversarial_fence.py": "35d3c6e4dde878a87041a84493e3f35001e375a9c4297aabf25655f06ace2f3a",
     "tests/test_artifact_snapshot.py": "47f7c623c27586781c795780ac8805334e4821abd06c8b9bcd98c48a09d5f194",
@@ -398,6 +413,7 @@
     "tests/test_commit_policy.py": "7a64090f13ec492e5f0192ee6e5695536ecbc2bf94dce98b55cdecc9d15a6365",
     "tests/test_interoperability.py": "bf2a66b1ad7d7d0f0eefb552ff459ffa6bdb0a56d1f7f3d1bf441ff26ca4fcec",
     "tests/test_lineage_rollback.py": "1e9ed54c5e2583fdfb63859e63fadbe4addadc4e267f7082a2ed20c50fe26be9",
+    "tests/test_mapping_snapshot.py": "ec17214a0e929a12e731a0e6e2cb01fc62b76dd90459bde050b6bdd4db378702",
     "tests/test_minato_binding.py": "19274dadc7fda8cb74289d13c557aeff66ca51dd5a9d4184ac97e26e0751fc63",
     "tests/test_organ_import_policy.py": "895290c4dad380045c271081abe90805d3c8620fdd012f27fc45c2781c7d32c8",
     "tests/test_review_gaps.py": "92d790a33407fb76f84aa6c048308b04786d1175d38ba7a3b122672f53d9dd87",
@@ -470,6 +486,10 @@
     "test_lineage_rollback.LineageRollbackTests.test_exact_rollback_only_targets_direct_predecessor": "PASS",
     "test_lineage_rollback.LineageRollbackTests.test_history_verifies_after_multiple_authorized_transitions": "PASS",
     "test_lineage_rollback.LineageRollbackTests.test_stale_branch_is_detected": "PASS",
+    "test_mapping_snapshot.MappingSnapshotTests.test_a3_scripted_mapping_cannot_write_an_organ_entry": "PASS",
+    "test_mapping_snapshot.MappingSnapshotTests.test_a4_scripted_mapping_cannot_write_maturity": "PASS",
+    "test_mapping_snapshot.MappingSnapshotTests.test_non_json_mutation_is_refused": "PASS",
+    "test_mapping_snapshot.MappingSnapshotTests.test_signed_value_lands_when_mapping_scripts_another": "PASS",
     "test_minato_binding.MinatoBindingTests.test_changed_nonce_breaks_signature": "PASS",
     "test_minato_binding.MinatoBindingTests.test_changed_result_digest_breaks_signature": "PASS",
     "test_minato_binding.MinatoBindingTests.test_cross_organism_replay_is_rejected": "PASS",

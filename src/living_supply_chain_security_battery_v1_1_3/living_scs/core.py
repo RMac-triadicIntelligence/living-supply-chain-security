@@ -264,6 +264,23 @@ def _artifact_snapshot(artifact: Any) -> OrganArtifact:
     return OrganArtifact(name, content, use_category, computed_digest, source_uri)
 
 
+def _mutation_snapshot(mutation: Any) -> dict[str, Any]:
+    """Capture a supplied mutation once as plain JSON data (v1.1.4, D-007).
+
+    The digest check, apply_mutation and the policy fence all read this capture,
+    never the caller's object, so a mapping that answers differently on a later
+    read (for example a dict subclass with a scripted get) cannot show one act to
+    the signature and another to the fence.
+    """
+    try:
+        captured = json.loads(canonical_json(mutation))
+    except (TypeError, ValueError) as exc:
+        raise Refusal("mutation must be plain JSON data") from exc
+    if not isinstance(captured, dict):
+        raise Refusal("mutation must be a JSON object")
+    return captured
+
+
 class TraceValidator:
     REQUIRED_MATURITIES = {"juvenile", "adolescent", "mature"}
 
@@ -752,6 +769,7 @@ class CommitEngine:
         with self._lock:
             if not self.verify_history():
                 raise Refusal("history integrity failure")
+            proposal = replace(proposal, mutation=_mutation_snapshot(proposal.mutation))
             self._validate_binding(proposal, trace, auth)
             now = self._clock.now()
             if auth.issued_at > now + 30:

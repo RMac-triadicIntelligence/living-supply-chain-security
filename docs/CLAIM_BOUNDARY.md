@@ -1,15 +1,27 @@
-# Claim boundary — v1.1.3 — 2026-09-03
+# Claim boundary — v1.1.4 — 2026-12-15
 
 ## What the current checks establish
 
-The supplied reference implementation passes 117 named tests and ten mapped
-test groups at the source hashes in its current receipt. Twelve bounded
+The supplied reference implementation passes 121 named tests and ten mapped
+test groups at the source hashes in its current receipt. Thirteen bounded
 mutations are caught on disposable copies. The six earlier review probes and
 all three byte-conversion probe expectations pass. See VALIDATION.md.
 
 The exercised API checks exact external signed authorization, configured
 identity/key pins, live maturity, artifact metadata and bytes, recursive
 protected state names, and history across repeated state digests.
+
+## Mutation contract (v1.1.4)
+
+Commit captures the supplied mutation once, inside the lock, as plain JSON data
+(canonical JSON encoded and decoded). The proposal digest checked against the
+signed authorization, apply_mutation, and the policy fence all read that capture,
+never the caller's object. A mapping that answers differently on a later read
+(probes A3/A4, 2026-12-15) therefore cannot show one act to the signature and
+another to the fence; a scripted value (probe A2) cannot change what lands. A
+mutation that is not a plain JSON object is refused. Other proposal fields are
+expected to be the engine's own frozen types; str or int subclasses with custom
+behavior in those fields were not probed.
 
 ## Artifact and adapter contract
 

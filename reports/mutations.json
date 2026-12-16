@@ -51,7 +51,7 @@
       "mutation": "M6",
       "target": "commit policy enforcement",
       "caught": true,
-      "failed": 24,
+      "failed": 26,
       "errors": 0,
       "expected_test": "test_commit_policy.CommitPolicyTests.test_juvenile_high_import_is_refused_at_commit",
       "test_status": "FAIL"
@@ -108,6 +108,15 @@
       "failed": 2,
       "errors": 0,
       "expected_test": "test_review_gaps.ReviewGapTests.test_nested_personality_preferences_organs_is_refused",
+      "test_status": "FAIL"
+    },
+    {
+      "mutation": "M13",
+      "target": "mutation snapshot removed (D-007 reverted)",
+      "caught": true,
+      "failed": 2,
+      "errors": 2,
+      "expected_test": "test_mapping_snapshot.MappingSnapshotTests.test_a3_scripted_mapping_cannot_write_an_organ_entry",
       "test_status": "FAIL"
     }
   ]
