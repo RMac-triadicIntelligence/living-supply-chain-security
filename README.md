@@ -1,6 +1,6 @@
-# Living Supply-Chain Security v1.1.3
+# Living Supply-Chain Security v1.1.4
 
-**Release date: 2026-09-03**
+**Release date: 2026-12-15**
 
 An executable reference for an enforcement layer around systems that update
 their own state, configuration, or capability inventory.
@@ -14,13 +14,18 @@ agents. The same property is discussed under other names: external
 authorization, non-self-authorization, propose ≠ authorize, and separation of
 proposal from approval.
 
-v1.1.3 is the security patch release following the reviewed v1.1.2. It closes
-the custom-byte-conversion bypass and records its own 117-test execution receipt.
+v1.1.4 is a patch release on v1.1.3. It closes the mapping re-read bypass found
+by the TQNM Lab Das-catalog probes A3/A4: commit now captures the supplied
+mutation once as plain JSON data, and the digest check, apply step and policy
+fence read only that capture. It records its own 121-test execution receipt.
+v1.1.3 was the security patch release following the reviewed v1.1.2; it closed
+the custom-byte-conversion bypass.
 The submitted v1.1.2 ZIP and its 111-test receipt are preserved byte-for-byte
 under history/submitted-v1.1.2.zip.
 
 ## Security changes
 
+- Capture the supplied mutation once as plain JSON data inside the boundary (v1.1.4).
 - Capture immutable artifact data and hash plain bytes inside the enforcement boundary.
 - Refuse bytes subclasses and mutable buffers without invoking conversion hooks.
 - Check import eligibility from validated data without calling supplied verify methods.
@@ -46,18 +51,18 @@ python tools/review_probes_v1_1_1.py .
 python tools/review_probe_byte_conversion.py .
 ~~~
 
-Expected results: 117/117 battery tests; 10/10 mapped groups; 12/12 mutation
+Expected results: 121/121 battery tests; 10/10 mapped groups; 13/13 mutation
 checks caught with baseline_unchanged true; 6/6 previous review probes;
 3/3 byte-conversion probe expectations met. All commands exit 0.
 
-**Claim coverage.** The claim-test matrix binds 55 of the 117 tests to the ten
-claim groups. The remaining 62 are regression and internal-consistency tests
+**Claim coverage.** The claim-test matrix binds 57 of the 121 tests to the ten
+claim groups (58 matrix entries; one test backs two groups). The remaining 64 are regression and internal-consistency tests
 that back no stated claim. They are not defects and they are not evidence for
 any claim group. To evaluate a specific property, read the tests the matrix
 names for it rather than the suite total.
 
-The archive folder, battery directory, package metadata, and current receipt
-identify v1.1.3. Historical v1.1.2 references identify the retained predecessor.
+Package metadata and the current receipt identify v1.1.4. The battery directory
+keeps its v1_1_3 name so that paths, tools and earlier reviews stay stable. Historical v1.1.2 references identify the retained predecessor.
 
 ## Package contents
 

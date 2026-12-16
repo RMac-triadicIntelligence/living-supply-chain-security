@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased
+## 1.1.4 — 2026-12-15
+
+Patch release (TQNM Lab decision D-007, Rusty Williams McMurray: "Fix in patch release.").
+
+### Fixed
+
+- Commit captures the supplied mutation once as plain JSON data, inside the lock,
+  before any check. The signed-digest check, apply_mutation and the policy fence
+  read only that capture. A mapping that answers "op" differently on a later read
+  can no longer write an organ entry (probe A3) or maturity (probe A4).
+- A mutation that is not a plain JSON object is refused ("mutation must be plain
+  JSON data" / "mutation must be a JSON object").
+
+### Added
+
+- Four mutation-snapshot regressions in tests/test_mapping_snapshot.py: 121 tests total.
+- Mutation M13 (snapshot removed): 13 mutation targets total.
+
+### Changed
+
+- Version 1.1.4, release date 2026-12-15. The battery directory keeps its
+  v1_1_3 name so paths stay stable.
+- Receipt, validation record, root reports and both manifests regenerated.
+
+### Also included since 1.1.3 (previously listed as Unreleased)
 
 - Restore the official Business Source License 1.1 text in `LICENSE`. The
   Soulshine licensor and other parameters are unchanged. The alternative-

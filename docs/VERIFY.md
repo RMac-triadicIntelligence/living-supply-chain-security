@@ -1,4 +1,4 @@
-# Verification — v1.1.3 — 2026-09-03
+# Verification — v1.1.4 — 2026-12-15
 
 From the package root, use Python 3.12 with the battery's requirements installed:
 
@@ -13,13 +13,13 @@ python tools/review_probe_byte_conversion.py .
 Expected battery summary:
 
 ~~~text
-RELEASE DATE: 2026-09-03
+RELEASE DATE: 2026-12-15
 VERDICT: PASS
-TESTS: 117  PASS: 117  FAIL: 0  ERROR: 0  SKIP: 0
+TESTS: 121  PASS: 121  FAIL: 0  ERROR: 0  SKIP: 0
 CLAIMS: 10  CLAIMS PASS: 10  MATRIX MISSING: 0
 ~~~
 
-The mutation tool must report PASS, baseline_unchanged true, and twelve caught
+The mutation tool must report PASS, baseline_unchanged true, and thirteen caught
 mutations. The earlier review suite must report six passes. The byte-conversion
 probe must report three cases and three expectations met. All exit codes are 0.
 
@@ -29,7 +29,8 @@ expected outcomes are those above.
 
 The authoritative current receipt and supplementary results are summarized in
 VALIDATION.md. Source changes require a new receipt. The release_version field
-and battery identifier distinguish v1.1.3 from the submitted v1.1.2 package.
+distinguishes v1.1.4 from v1.1.3 and from the submitted v1.1.2 package; the
+battery identifier keeps its v1_1_3 directory name.
 
 The root manifest covers source, documentation, licenses, the battery manifest,
 and the preserved historical archive. Generated reports and caches are excluded.

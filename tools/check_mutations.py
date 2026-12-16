@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run twelve bounded mutations on disposable copies of v1.1.3."""
+"""Run thirteen bounded mutations on disposable copies of v1.1.4."""
 from __future__ import annotations
 
 import hashlib
@@ -98,6 +98,12 @@ MUTATIONS = (
         "if isinstance(value, Mapping):",
         "if False and isinstance(value, Mapping):",
         "test_review_gaps.ReviewGapTests.test_nested_personality_preferences_organs_is_refused",
+    ),
+    (
+        "M13", "mutation snapshot removed (D-007 reverted)",
+        "proposal = replace(proposal, mutation=_mutation_snapshot(proposal.mutation))",
+        "pass  # mutation: read the caller's mapping directly",
+        "test_mapping_snapshot.MappingSnapshotTests.test_a3_scripted_mapping_cannot_write_an_organ_entry",
     ),
 )
 

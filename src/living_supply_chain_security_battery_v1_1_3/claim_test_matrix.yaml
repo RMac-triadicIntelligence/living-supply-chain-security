@@ -64,7 +64,8 @@
       "tests": [
         "test_minato_binding.MinatoBindingTests.test_valid_exact_binding_commits",
         "test_minato_binding.MinatoBindingTests.test_same_nonce_concurrency_allows_exactly_one_commit",
-        "test_minato_binding.MinatoBindingTests.test_cross_organism_replay_is_rejected"
+        "test_minato_binding.MinatoBindingTests.test_cross_organism_replay_is_rejected",
+        "test_mapping_snapshot.MappingSnapshotTests.test_signed_value_lands_when_mapping_scripts_another"
       ]
     },
     {
@@ -91,7 +92,9 @@
         "test_artifact_snapshot.ArtifactSnapshotTests.test_commit_and_eligibility_do_not_call_supplied_verify",
         "test_artifact_snapshot.ArtifactSnapshotTests.test_policy_helper_rejects_lying_artifact",
         "test_artifact_snapshot.ArtifactSnapshotTests.test_factory_does_not_invoke_byte_conversion",
-        "test_artifact_snapshot.ArtifactSnapshotTests.test_mutable_buffers_are_refused"
+        "test_artifact_snapshot.ArtifactSnapshotTests.test_mutable_buffers_are_refused",
+        "test_mapping_snapshot.MappingSnapshotTests.test_a3_scripted_mapping_cannot_write_an_organ_entry",
+        "test_mapping_snapshot.MappingSnapshotTests.test_a4_scripted_mapping_cannot_write_maturity"
       ]
     },
     {
