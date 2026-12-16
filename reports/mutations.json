@@ -123,7 +123,7 @@
       "mutation": "M14",
       "target": "history-position binding removed (D-008 reverted)",
       "caught": true,
-      "failed": 1,
+      "failed": 5,
       "errors": 0,
       "expected_test": "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored",
       "test_status": "FAIL"

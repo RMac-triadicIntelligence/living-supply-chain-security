@@ -1,3 +1,20 @@
+# Release record — v1.2.1 / 2026-12-16
+
+Rusty Williams McMurray decided on 2026-12-16 (TQNM Lab decision D-012): "yes"
+to the seat recommendation to extend the D-007 plain-data capture to the
+proposal/envelope position fields and add a regression. The TQNM Lab probe the
+same day showed that on v1.2.0 a held authorization issued at state A committed
+after A -> B -> A when the proposal's position fields were int/str subclasses
+whose comparisons answer inconsistently.
+
+## Changes
+
+- Commit captures the proposal's and envelope's position fields once as
+  built-in values before comparing them; a non-plain position is refused.
+- Five position-capture tests (133 tests). Mutation targets unchanged (14).
+- Version 1.2.1 (patch: no public API change); receipt, validation record,
+  reports and manifests regenerated.
+
 # Release record — v1.2.0 / 2026-12-15
 
 Rusty Williams McMurray decided on 2026-12-15 (TQNM Lab decision D-008): "Not

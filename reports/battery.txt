@@ -94,6 +94,11 @@ test_mature_low_use_reaches_through_gate (test_organ_import_policy.OrganImportPo
 test_missing_organ_content_fails_dna_filter (test_organ_import_policy.OrganImportPolicyTests.test_missing_organ_content_fails_dna_filter) ... ok
 test_replaced_organ_bytes_fail_dna_filter (test_organ_import_policy.OrganImportPolicyTests.test_replaced_organ_bytes_fail_dna_filter) ... ok
 test_valid_mature_import_still_requires_and_accepts_exact_authorization (test_organ_import_policy.OrganImportPolicyTests.test_valid_mature_import_still_requires_and_accepts_exact_authorization) ... ok
+test_always_equal_envelope_position_refused_after_restore (test_position_capture.PositionCaptureTests.test_always_equal_envelope_position_refused_after_restore) ... ok
+test_always_equal_proposal_and_envelope_position_refused_after_restore (test_position_capture.PositionCaptureTests.test_always_equal_proposal_and_envelope_position_refused_after_restore) ... ok
+test_always_equal_proposal_position_refused_after_restore (test_position_capture.PositionCaptureTests.test_always_equal_proposal_position_refused_after_restore) ... ok
+test_plain_subclasses_at_current_position_still_commit (test_position_capture.PositionCaptureTests.test_plain_subclasses_at_current_position_still_commit) ... ok
+test_stateful_proposal_position_refused_after_restore (test_position_capture.PositionCaptureTests.test_stateful_proposal_position_refused_after_restore) ... ok
 test_engine_accepts_matching_bytes_without_trusting_verify (test_review_gaps.ReviewGapTests.test_engine_accepts_matching_bytes_without_trusting_verify) ... ok
 test_nested_personality_preferences_organs_is_refused (test_review_gaps.ReviewGapTests.test_nested_personality_preferences_organs_is_refused) ... ok
 test_organs_key_inside_personality_list_is_refused (test_review_gaps.ReviewGapTests.test_organs_key_inside_personality_list_is_refused) ... ok
@@ -128,16 +133,16 @@ test_trace_cannot_predate_proposal (test_trace_schema.TraceSchemaTests.test_trac
 test_trace_digest_changes_when_any_bound_field_changes (test_trace_schema.TraceSchemaTests.test_trace_digest_changes_when_any_bound_field_changes) ... ok
 
 ----------------------------------------------------------------------
-Ran 128 tests in 0.156s
+Ran 133 tests in 0.180s
 
 OK
 
-=== LIVING SUPPLY-CHAIN SECURITY FALSIFICATION BATTERY v1.2.0 ===
-RELEASE DATE: 2026-12-15
+=== LIVING SUPPLY-CHAIN SECURITY FALSIFICATION BATTERY v1.2.1 ===
+RELEASE DATE: 2026-12-16
 VERDICT: PASS
-TESTS: 128  PASS: 128  FAIL: 0  ERROR: 0  SKIP: 0
+TESTS: 133  PASS: 133  FAIL: 0  ERROR: 0  SKIP: 0
 CLAIMS: 10  CLAIMS PASS: 10  MATRIX MISSING: 0
-EXECUTION RECEIPT SHA-256: e51e069c1d25d1bb84e5ad55e5f6979f382b408168d5655df332c335f29f7c29
+EXECUTION RECEIPT SHA-256: 281ddf994d435badb2f1150bb634762bb7dfe9437d7ec53bdcc55a708de94ed4
 
 CLAIM RESULTS:
 [PASS] INV-1 — No trace, no drift
