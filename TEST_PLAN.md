@@ -1,8 +1,8 @@
-# Claim-facing test plan — v1.2.0 — 2026-12-15
+# Claim-facing test plan — v1.2.1 — 2026-12-16
 
-The active suite contains 128 tests: the submitted 111, six artifact snapshot
-regressions (v1.1.3), four mutation snapshot regressions (v1.1.4), and seven
-history-position binding tests (v1.2.0). The
+The active suite contains 133 tests: the submitted 111, six artifact snapshot
+regressions (v1.1.3), four mutation snapshot regressions (v1.1.4), seven
+history-position binding tests (v1.2.0), and five position-capture tests (v1.2.1). The
 original ten claim groups are retained. The v1.1.3 tests and the v1.1.4 A3/A4
 tests are mapped to MATURITY-IMPORT; the v1.1.4 signed-value test is mapped to
 MINATO-BINDING. Of the v1.2.0 tests, the T5 and envelope-position tests are mapped
@@ -28,6 +28,16 @@ to MINATO-BINDING and the restore-then-fresh test to CAUSAL-LINEAGE.
 - An envelope whose signed position differs from the proposal is refused; an
   unsigned edit of the position breaks the signature.
 - A proposal built without a position fails closed.
+
+## Position capture (v1.2.1, D-012)
+
+- After A -> B -> A, a held authorization whose proposal position fields are
+  always-equal int/str subclasses is refused; the same with the subclasses on
+  both the proposal and the envelope.
+- A stateful subclass that answers honestly on its first comparison and "equal"
+  afterwards is refused.
+- Always-equal subclasses on the envelope only are refused.
+- Plain int/str subclasses at the current position still commit.
 
 ## Artifact boundary
 

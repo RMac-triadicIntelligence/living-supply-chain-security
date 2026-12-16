@@ -297,6 +297,27 @@ def _mutation_snapshot(mutation: Any) -> dict[str, Any]:
     return captured
 
 
+def _position_snapshot(value: Any, kind: str) -> Any:
+    """Capture a supplied history-position field once as a built-in value (D-012, v1.2.1).
+
+    Round-trips the field through canonical JSON, as _mutation_snapshot does for the
+    mutation, so an int/str subclass with its own __eq__/__ne__ is replaced by the plain
+    value the signature covers. The result must be exactly int (sequence) or str (record
+    hash); anything else is refused.
+    """
+    try:
+        captured = json.loads(canonical_json(value))
+    except (TypeError, ValueError) as exc:
+        raise Refusal("history position must be plain JSON data") from exc
+    if kind == "sequence":
+        if type(captured) is not int:
+            raise Refusal("history position sequence must be a plain integer")
+    else:
+        if type(captured) is not str or not is_sha256(captured):
+            raise Refusal("history position record hash must be a plain sha256 string")
+    return captured
+
+
 class TraceValidator:
     REQUIRED_MATURITIES = {"juvenile", "adolescent", "mature"}
 
@@ -790,6 +811,17 @@ class CommitEngine:
             if not self.verify_history():
                 raise Refusal("history integrity failure")
             proposal = replace(proposal, mutation=_mutation_snapshot(proposal.mutation))
+            # D-012 (v1.2.1): capture the position fields as built-in values before any comparison.
+            proposal = replace(
+                proposal,
+                predecessor_sequence=_position_snapshot(proposal.predecessor_sequence, "sequence"),
+                predecessor_record_hash=_position_snapshot(proposal.predecessor_record_hash, "hash"),
+            )
+            auth = replace(
+                auth,
+                predecessor_sequence=_position_snapshot(auth.predecessor_sequence, "sequence"),
+                predecessor_record_hash=_position_snapshot(auth.predecessor_record_hash, "hash"),
+            )
             self._validate_binding(proposal, trace, auth)
             now = self._clock.now()
             if auth.issued_at > now + 30:

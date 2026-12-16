@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run fourteen bounded mutations on disposable copies of v1.2.0."""
+"""Run fourteen bounded mutations on disposable copies of v1.2.1."""
 from __future__ import annotations
 
 import hashlib
