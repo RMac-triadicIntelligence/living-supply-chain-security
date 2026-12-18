@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run fourteen bounded mutations on disposable copies of v1.2.1."""
+"""Run nineteen bounded mutations on disposable copies of v1.2.2."""
 from __future__ import annotations
 
 import hashlib
@@ -110,6 +110,49 @@ MUTATIONS = (
         "if proposal.predecessor_sequence != head_sequence or proposal.predecessor_record_hash != head_hash:",
         "if False and (proposal.predecessor_sequence != head_sequence or proposal.predecessor_record_hash != head_hash):",
         "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored",
+    ),
+    (
+        "M15", "position capture removed (D-012 reverted)",
+        "proposal = replace(\n"
+        "                proposal,\n"
+        "                predecessor_sequence=_position_snapshot(proposal.predecessor_sequence, \"sequence\"),\n"
+        "                predecessor_record_hash=_position_snapshot(proposal.predecessor_record_hash, \"hash\"),\n"
+        "            )\n"
+        "            auth = replace(\n"
+        "                auth,\n"
+        "                predecessor_sequence=_position_snapshot(auth.predecessor_sequence, \"sequence\"),\n"
+        "                predecessor_record_hash=_position_snapshot(auth.predecessor_record_hash, \"hash\"),\n"
+        "            )",
+        "pass  # mutation: compare the supplied position fields directly",
+        "test_position_capture.PositionCaptureTests.test_always_equal_proposal_position_refused_after_restore",
+    ),
+    (
+        "M16", "envelope half of the position capture removed",
+        "auth = replace(\n"
+        "                auth,\n"
+        "                predecessor_sequence=_position_snapshot(auth.predecessor_sequence, \"sequence\"),\n"
+        "                predecessor_record_hash=_position_snapshot(auth.predecessor_record_hash, \"hash\"),\n"
+        "            )",
+        "pass  # mutation: compare the envelope's supplied position fields directly",
+        "test_supplied_objects.SuppliedObjectTests.test_envelope_signed_for_another_position_is_refused_when_its_position_fields_answer_equal",
+    ),
+    (
+        "M17", "supplied-object check removed (D-025 reverted)",
+        "proposal, trace, auth = _commit_inputs_owned(proposal, trace, auth)",
+        "pass  # mutation: read the caller's proposal, trace and envelope directly",
+        "test_supplied_objects.SuppliedObjectTests.test_s1_approval_for_one_change_cannot_be_spent_on_another",
+    ),
+    (
+        "M18", "exact-type test weakened to isinstance",
+        "if type(value) is not expected:",
+        "if not isinstance(value, expected):",
+        "test_supplied_objects.SuppliedObjectTests.test_s2_expired_authorization_with_never_less_expiry_is_refused",
+    ),
+    (
+        "M19", "trace checked but the caller's object kept",
+        "_owned_instance(trace, ConsolidationTrace, _TRACE_FIELDS, \"trace\"),",
+        "(_owned_instance(trace, ConsolidationTrace, _TRACE_FIELDS, \"trace\"), trace)[1],",
+        "test_supplied_objects.SuppliedObjectTests.test_u6_trace_changed_mid_commit_does_not_reach_the_record",
     ),
 )
 

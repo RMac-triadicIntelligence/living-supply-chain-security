@@ -1,5 +1,56 @@
 # Changelog
 
+## 1.2.2 — 2026-12-17
+
+Patch release candidate (TQNM Lab decision D-025, as recorded on the decision
+sheet on 2026-12-16: fix the supplied-object gap in a next patch; refuse
+non-exact types at commit). Builds on 1.2.1. Handed in by the Claude seat for
+independent rerun and review; not adopted until Rusty Williams McMurray merges it.
+
+### Fixed
+
+- commit() read the proposal, the trace and the authorization envelope as
+  supplied, apart from the mutation (1.1.4) and the two history-position fields
+  (1.2.1). A subclass of one of the three classes could answer digest() or
+  signed_body() its own way, and a str/int subclass in a field could answer
+  ==, != or < its own way. On 1.2.1 an approval signed for one change committed
+  a different change (probe S1); expired, future-dated, wrong-scope and
+  other-organism approvals committed (S2 to S5); a signed REFUSE became a commit
+  (T1); and the T5 replay committed through an envelope subclass (T2). Commit
+  now refuses a proposal, trace, envelope, evidence item or interpretation that
+  is not exactly the engine's own class with exactly its declared fields, and
+  any field that is not exactly the declared built-in type. It then works only
+  on its own copies, built from one read of each field.
+- A trace of the engine's own class with a digest attribute set on the instance
+  committed although the authority had signed a different trace (U1). Refused.
+- A reason argument that was not a string was stored in the record. A caller
+  that edited it afterwards (for example a list) made verify_history() fail from
+  then on (U4). The reason must now be a plain string.
+- Evidence whose detector was a str subclass with its own hash passed the
+  "model narration cannot create evidence" check (U5). Refused.
+- The record's trace digest was computed from the caller's trace at the end of
+  commit, so a trace changed after the binding check reached the record (U6).
+  The record now holds the digest of the engine's own copy.
+- Threat model, as for A3/A4 and D-012: caller-supplied Python objects reaching
+  commit in the same process. Input that arrives as JSON text cannot carry them.
+
+### Changed
+
+- Outside the captured fields a harmless subclass is now refused too: for
+  example a str subclass as nonce or reason, a float subclass as confidence, or
+  an OrderedDict as interpretation output. The mutation (1.1.4) and the two
+  position fields (1.2.1) are still captured, so a harmless subclass there still
+  commits. Digests of plain data are unchanged.
+
+### Added
+
+- Twenty tests in tests/test_supplied_objects.py: 153 tests total.
+- Five mutation targets (19 total): the 1.2.1 position capture, its envelope
+  half, the supplied-object check, the exact-type test, and the engine-owned
+  trace copy.
+- The five 1.2.1 position-capture tests and fifteen of the new tests are mapped
+  to claim groups (80 of 153 tests mapped).
+
 ## 1.2.1 — 2026-12-16
 
 Patch release (TQNM Lab decision D-012, Rusty Williams McMurray: "yes" to the

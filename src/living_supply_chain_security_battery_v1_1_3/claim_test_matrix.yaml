@@ -15,7 +15,8 @@
       "claim": "Evidence is not interpretation",
       "tests": [
         "test_trace_schema.TraceSchemaTests.test_model_narration_cannot_create_evidence",
-        "test_trace_schema.TraceSchemaTests.test_duplicate_evidence_is_rejected"
+        "test_trace_schema.TraceSchemaTests.test_duplicate_evidence_is_rejected",
+        "test_supplied_objects.SuppliedObjectTests.test_u5_detector_subclass_cannot_hide_model_narration"
       ]
     },
     {
@@ -40,7 +41,10 @@
       "claim": "Every committed mutation has complete lineage",
       "tests": [
         "test_lineage_rollback.LineageRollbackTests.test_every_commit_names_its_predecessor",
-        "test_lineage_rollback.LineageRollbackTests.test_history_verifies_after_multiple_authorized_transitions"
+        "test_lineage_rollback.LineageRollbackTests.test_history_verifies_after_multiple_authorized_transitions",
+        "test_supplied_objects.SuppliedObjectTests.test_u1_trace_with_a_digest_attribute_on_the_instance_is_refused",
+        "test_supplied_objects.SuppliedObjectTests.test_u4_reason_must_be_a_plain_string",
+        "test_supplied_objects.SuppliedObjectTests.test_u6_trace_changed_mid_commit_does_not_reach_the_record"
       ]
     },
     {
@@ -55,7 +59,9 @@
         "test_authority_pinning.AuthorityPinningTests.test_injected_verify_method_is_not_trusted",
         "test_authority_pinning.AuthorityPinningTests.test_changing_supplied_verifier_does_not_change_engine_trust",
         "test_state_schema.StateSchemaTests.test_signed_unknown_root_is_refused",
-        "test_state_schema.StateSchemaTests.test_homoglyph_organ_root_is_refused"
+        "test_state_schema.StateSchemaTests.test_homoglyph_organ_root_is_refused",
+        "test_supplied_objects.SuppliedObjectTests.test_t1_signed_refuse_cannot_become_a_commit_through_an_envelope_subclass",
+        "test_supplied_objects.SuppliedObjectTests.test_u2_envelope_with_a_signed_body_attribute_on_the_instance_is_refused"
       ]
     },
     {
@@ -67,7 +73,21 @@
         "test_minato_binding.MinatoBindingTests.test_cross_organism_replay_is_rejected",
         "test_mapping_snapshot.MappingSnapshotTests.test_signed_value_lands_when_mapping_scripts_another",
         "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored",
-        "test_history_binding.HistoryBindingTests.test_envelope_position_must_match_the_proposal"
+        "test_history_binding.HistoryBindingTests.test_envelope_position_must_match_the_proposal",
+        "test_position_capture.PositionCaptureTests.test_always_equal_proposal_position_refused_after_restore",
+        "test_position_capture.PositionCaptureTests.test_always_equal_proposal_and_envelope_position_refused_after_restore",
+        "test_position_capture.PositionCaptureTests.test_stateful_proposal_position_refused_after_restore",
+        "test_position_capture.PositionCaptureTests.test_always_equal_envelope_position_refused_after_restore",
+        "test_position_capture.PositionCaptureTests.test_plain_subclasses_at_current_position_still_commit",
+        "test_supplied_objects.SuppliedObjectTests.test_envelope_signed_for_another_position_is_refused_when_its_position_fields_answer_equal",
+        "test_supplied_objects.SuppliedObjectTests.test_s1_approval_for_one_change_cannot_be_spent_on_another",
+        "test_supplied_objects.SuppliedObjectTests.test_s2_expired_authorization_with_never_less_expiry_is_refused",
+        "test_supplied_objects.SuppliedObjectTests.test_s3_future_dated_authorization_with_never_greater_issue_time_is_refused",
+        "test_supplied_objects.SuppliedObjectTests.test_s4_wrong_scope_with_always_equal_scope_is_refused",
+        "test_supplied_objects.SuppliedObjectTests.test_s5_another_organisms_approval_is_refused",
+        "test_supplied_objects.SuppliedObjectTests.test_t2_held_authorization_cannot_be_replayed_through_an_envelope_subclass",
+        "test_supplied_objects.SuppliedObjectTests.test_t3b_proposal_subclass_with_always_equal_result_digests_is_refused",
+        "test_supplied_objects.SuppliedObjectTests.test_u3_proposal_with_a_digest_attribute_on_the_instance_is_refused"
       ]
     },
     {

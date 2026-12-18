@@ -7,7 +7,7 @@ import math
 import threading
 import time
 import unicodedata
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import asdict, dataclass, field, fields, replace
 from enum import Enum
 from typing import Any, Callable, Iterable, Mapping, Optional
 
@@ -316,6 +316,156 @@ def _position_snapshot(value: Any, kind: str) -> Any:
         if type(captured) is not str or not is_sha256(captured):
             raise Refusal("history position record hash must be a plain sha256 string")
     return captured
+
+
+# --- v1.2.2 (D-025): the three objects supplied to commit ----------------------------------------
+#
+# commit() is handed a proposal, a trace and an authorization envelope. Until v1.2.1 it read them
+# as supplied, apart from the mutation (v1.1.4) and the two history-position fields (v1.2.1). A
+# subclass of one of the three classes can answer digest() or signed_body() its own way, and a
+# str/int subclass in a field can answer ==, != or < its own way, so the signature could verify
+# over one thing while the checks that follow looked at another. From v1.2.2 commit refuses
+# anything that is not exactly the engine's own class carrying exactly the declared built-in
+# types, and then works only on its own copies, built from one read of each field.
+
+_PLAIN_DATA_MAX_DEPTH = 64
+_FIELD_KIND_WORDS = {str: "string", int: "integer"}
+
+
+def _exact_scalar(value: Any, expected: type, what: str) -> Any:
+    """Refuse a supplied value whose type is not exactly `expected` (a subclass is refused)."""
+    if type(value) is not expected:
+        raise Refusal(f"{what} must be a plain {_FIELD_KIND_WORDS[expected]}")
+    return value
+
+
+def _is_plain_scalar(value: Any) -> bool:
+    """True for an exact str, int, float, bool or None. Types are compared by identity, never with
+    == or `in`: a class whose metaclass answers "equal" to everything must not pass for a built-in."""
+    kind = type(value)
+    return kind is str or kind is int or kind is float or kind is bool or value is None
+
+
+def _plain_data_copy(value: Any, what: str, _depth: int = 0) -> Any:
+    """Return an engine-owned copy of free-form data made only of exact built-in types.
+
+    dict, list and tuple are rebuilt; str, int, float, bool and None are kept as they are.
+    Anything else, including a subclass of one of these, is refused. Shapes are preserved (a
+    tuple stays a tuple, an integer key stays an integer key), so honest data keeps its digest.
+    """
+    if _is_plain_scalar(value):
+        return value
+    kind = type(value)
+    if _depth >= _PLAIN_DATA_MAX_DEPTH:
+        raise Refusal(f"{what} is nested too deeply")
+    if kind is dict:
+        owned: dict[Any, Any] = {}
+        for key, inner in tuple(value.items()):
+            if not _is_plain_scalar(key):
+                raise Refusal(f"{what} must be plain data")
+            owned[key] = _plain_data_copy(inner, what, _depth + 1)
+        return owned
+    if kind is list:
+        return [_plain_data_copy(inner, what, _depth + 1) for inner in tuple(value)]
+    if kind is tuple:
+        return tuple(_plain_data_copy(inner, what, _depth + 1) for inner in value)
+    raise Refusal(f"{what} must be plain data")
+
+
+# One entry per dataclass field, in field order. "captured" fields are carried through untouched:
+# the v1.1.4 line captures the mutation and the v1.2.1 lines capture the two position fields.
+_EVIDENCE_FIELDS = {
+    "evidence_id": str, "source_uri": str, "observed_at": int, "detector": str,
+    "detector_version": str, "value": "data",
+}
+_INTERPRETATION_FIELDS = {
+    "method": str, "version": str, "output": "data_object", "confidence": "number",
+    "salience": "number", "resonance": "number", "convergence": "number",
+}
+_PROPOSAL_FIELDS = {
+    "proposal_id": str, "organism_id": str, "predecessor_digest": str, "mutation_type": str,
+    "mutation": "captured", "evidence": "evidence", "interpretation": "interpretation",
+    "policy_version": str, "maturity_state": str, "created_at": int, "expected_result_digest": str,
+    "predecessor_sequence": "captured", "predecessor_record_hash": "captured",
+}
+_TRACE_FIELDS = {
+    "schema": str, "trace_id": str, "proposal_digest": str, "organism_id": str,
+    "predecessor_digest": str, "resulting_digest": str, "evidence_digest": str,
+    "evidence_ids": "string_tuple", "interpretation_digest": str, "interpretation_method": str,
+    "interpretation_version": str, "policy_version": str, "maturity_state": str,
+    "mutation_type": str, "created_at": int, "status": ProposalStatus,
+    "authorization_ref": "optional_string", "reversal_ref": "optional_string",
+    "compensation_ref": "optional_string", "descendant_impact_ref": "optional_string",
+}
+_ENVELOPE_FIELDS = {
+    "schema": str, "determination_id": str, "authority_id": str, "decision": Decision,
+    "organism_id": str, "trace_digest": str, "proposal_digest": str, "predecessor_digest": str,
+    "resulting_digest": str, "policy_version": str, "maturity_state": str, "mutation_type": str,
+    "nonce": str, "issued_at": int, "expires_at": int, "scope": str, "signature": str,
+    "predecessor_sequence": "captured", "predecessor_record_hash": "captured",
+}
+_SUPPLIED_CLASSES = (
+    (EvidenceItem, _EVIDENCE_FIELDS), (Interpretation, _INTERPRETATION_FIELDS),
+    (MutationProposal, _PROPOSAL_FIELDS), (ConsolidationTrace, _TRACE_FIELDS),
+    (AuthorizationEnvelope, _ENVELOPE_FIELDS),
+)
+for _cls, _declared in _SUPPLIED_CLASSES:
+    # A field added to one of these classes without a declared kind must not go unchecked.
+    if tuple(_declared) != tuple(f.name for f in fields(_cls)):
+        raise RuntimeError(f"supplied-object field table does not match {_cls.__name__}")
+del _cls, _declared
+
+
+def _owned_field(value: Any, kind: Any, what: str) -> Any:
+    if kind == "captured":
+        return value
+    if kind is str or kind is int:
+        return _exact_scalar(value, kind, what)
+    if kind == "number":
+        if type(value) is not int and type(value) is not float:
+            raise Refusal(f"{what} must be a plain number")
+        return value
+    if kind == "optional_string":
+        return None if value is None else _exact_scalar(value, str, what)
+    if kind == "string_tuple":
+        if type(value) is not tuple:
+            raise Refusal(f"{what} must be a plain tuple")
+        return tuple(_exact_scalar(item, str, what) for item in value)
+    if kind == "data":
+        return _plain_data_copy(value, what)
+    if kind == "data_object":
+        if type(value) is not dict:
+            raise Refusal(f"{what} must be a plain dict")
+        return _plain_data_copy(value, what)
+    if kind == "evidence":
+        if type(value) is not tuple:
+            raise Refusal(f"{what} must be a plain tuple")
+        return tuple(_owned_instance(item, EvidenceItem, _EVIDENCE_FIELDS, f"{what} item") for item in value)
+    if kind == "interpretation":
+        return _owned_instance(value, Interpretation, _INTERPRETATION_FIELDS, what)
+    if type(value) is not kind:  # Decision or ProposalStatus
+        raise Refusal(f"{what} must be a {kind.__name__} value")
+    return value
+
+
+def _owned_instance(supplied: Any, cls: type, declared: Mapping[str, Any], what: str) -> Any:
+    """Refuse `supplied` unless it is exactly `cls` with exactly its declared fields and types;
+    return a new instance built from one read of each field."""
+    if type(supplied) is not cls:
+        raise Refusal(f"{what} must be exactly the engine's {cls.__name__}")
+    read = dict(vars(supplied))
+    if len(read) != len(declared) or not all(type(name) is str and name in declared for name in read):
+        raise Refusal(f"{what} carries attributes the engine did not define")
+    return cls(**{name: _owned_field(read[name], kind, f"{what} {name}") for name, kind in declared.items()})
+
+
+def _commit_inputs_owned(proposal: Any, trace: Any, auth: Any) -> tuple[MutationProposal, ConsolidationTrace, AuthorizationEnvelope]:
+    """Exact types or refuse; then engine-owned copies of the proposal, trace and envelope (v1.2.2, D-025)."""
+    return (
+        _owned_instance(proposal, MutationProposal, _PROPOSAL_FIELDS, "proposal"),
+        _owned_instance(trace, ConsolidationTrace, _TRACE_FIELDS, "trace"),
+        _owned_instance(auth, AuthorizationEnvelope, _ENVELOPE_FIELDS, "authorization"),
+    )
 
 
 class TraceValidator:
@@ -810,6 +960,11 @@ class CommitEngine:
         with self._lock:
             if not self.verify_history():
                 raise Refusal("history integrity failure")
+            # D-025 (v1.2.2): exact types or refuse, then engine-owned copies. Nothing below reads
+            # the caller's proposal, trace or envelope again.
+            proposal, trace, auth = _commit_inputs_owned(proposal, trace, auth)
+            if type(reason) is not str:
+                raise Refusal("commit reason must be a plain string")
             proposal = replace(proposal, mutation=_mutation_snapshot(proposal.mutation))
             # D-012 (v1.2.1): capture the position fields as built-in values before any comparison.
             proposal = replace(

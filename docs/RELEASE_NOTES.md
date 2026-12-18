@@ -1,3 +1,27 @@
+# Release record — v1.2.2 / 2026-12-17 (candidate)
+
+The TQNM Lab decision sheet records for D-025 (2026-12-16): fix the
+supplied-object gap in a next patch; refuse non-exact types at commit. The
+review of PRs #2 to #4 the same day showed that on v1.2.1 commit still read the
+supplied proposal, trace and envelope as given: an approval signed for one
+change committed another, and a signed REFUSE became a commit, when the envelope
+handed to commit was a hostile Python object in the same process. This candidate
+was handed in by the Claude seat on 2026-12-17 for an independent TQNM Lab rerun
+and review. It is not adopted until Rusty Williams McMurray merges it.
+
+## Changes
+
+- Commit refuses a proposal, trace, envelope, evidence item or interpretation
+  that is not exactly the engine's own class with exactly the declared fields
+  and built-in types, and requires a plain-string reason. It then works only on
+  engine-owned copies.
+- Twenty supplied-object tests (153 tests). Mutation targets: 19 (five new,
+  including one for the v1.2.1 position capture and one for its envelope half).
+- The v1.2.1 position-capture tests are now mapped to MINATO-BINDING.
+- Version 1.2.2 (patch). One contract change: harmless subclasses outside the
+  captured fields are refused. Receipt, validation record, reports and manifests
+  regenerated.
+
 # Release record — v1.2.1 / 2026-12-16
 
 Rusty Williams McMurray decided on 2026-12-16 (TQNM Lab decision D-012): "yes"
