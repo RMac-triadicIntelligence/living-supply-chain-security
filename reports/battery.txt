@@ -110,6 +110,26 @@ test_policy_label_cannot_be_set (test_state_schema.StateSchemaTests.test_policy_
 test_signed_maturity_sibling_is_refused (test_state_schema.StateSchemaTests.test_signed_maturity_sibling_is_refused) ... ok
 test_signed_organs_sibling_is_refused (test_state_schema.StateSchemaTests.test_signed_organs_sibling_is_refused) ... ok
 test_signed_unknown_root_is_refused (test_state_schema.StateSchemaTests.test_signed_unknown_root_is_refused) ... ok
+test_captured_fields_still_accept_harmless_subclasses (test_supplied_objects.SuppliedObjectTests.test_captured_fields_still_accept_harmless_subclasses) ... ok
+test_envelope_signed_for_another_position_is_refused_when_its_position_fields_answer_equal (test_supplied_objects.SuppliedObjectTests.test_envelope_signed_for_another_position_is_refused_when_its_position_fields_answer_equal) ... ok
+test_field_table_names_every_field_of_every_supplied_class (test_supplied_objects.SuppliedObjectTests.test_field_table_names_every_field_of_every_supplied_class) ... ok
+test_harmless_subclasses_elsewhere_are_refused (test_supplied_objects.SuppliedObjectTests.test_harmless_subclasses_elsewhere_are_refused) ... ok
+test_nested_evidence_and_interpretation_objects_must_be_exact (test_supplied_objects.SuppliedObjectTests.test_nested_evidence_and_interpretation_objects_must_be_exact) ... ok
+test_plain_objects_still_commit_and_keep_their_digests (test_supplied_objects.SuppliedObjectTests.test_plain_objects_still_commit_and_keep_their_digests) ... ok
+test_s1_approval_for_one_change_cannot_be_spent_on_another (test_supplied_objects.SuppliedObjectTests.test_s1_approval_for_one_change_cannot_be_spent_on_another) ... ok
+test_s2_expired_authorization_with_never_less_expiry_is_refused (test_supplied_objects.SuppliedObjectTests.test_s2_expired_authorization_with_never_less_expiry_is_refused) ... ok
+test_s3_future_dated_authorization_with_never_greater_issue_time_is_refused (test_supplied_objects.SuppliedObjectTests.test_s3_future_dated_authorization_with_never_greater_issue_time_is_refused) ... ok
+test_s4_wrong_scope_with_always_equal_scope_is_refused (test_supplied_objects.SuppliedObjectTests.test_s4_wrong_scope_with_always_equal_scope_is_refused) ... ok
+test_s5_another_organisms_approval_is_refused (test_supplied_objects.SuppliedObjectTests.test_s5_another_organisms_approval_is_refused) ... ok
+test_t1_signed_refuse_cannot_become_a_commit_through_an_envelope_subclass (test_supplied_objects.SuppliedObjectTests.test_t1_signed_refuse_cannot_become_a_commit_through_an_envelope_subclass) ... ok
+test_t2_held_authorization_cannot_be_replayed_through_an_envelope_subclass (test_supplied_objects.SuppliedObjectTests.test_t2_held_authorization_cannot_be_replayed_through_an_envelope_subclass) ... ok
+test_t3b_proposal_subclass_with_always_equal_result_digests_is_refused (test_supplied_objects.SuppliedObjectTests.test_t3b_proposal_subclass_with_always_equal_result_digests_is_refused) ... ok
+test_u1_trace_with_a_digest_attribute_on_the_instance_is_refused (test_supplied_objects.SuppliedObjectTests.test_u1_trace_with_a_digest_attribute_on_the_instance_is_refused) ... ok
+test_u2_envelope_with_a_signed_body_attribute_on_the_instance_is_refused (test_supplied_objects.SuppliedObjectTests.test_u2_envelope_with_a_signed_body_attribute_on_the_instance_is_refused) ... ok
+test_u3_proposal_with_a_digest_attribute_on_the_instance_is_refused (test_supplied_objects.SuppliedObjectTests.test_u3_proposal_with_a_digest_attribute_on_the_instance_is_refused) ... ok
+test_u4_reason_must_be_a_plain_string (test_supplied_objects.SuppliedObjectTests.test_u4_reason_must_be_a_plain_string) ... ok
+test_u5_detector_subclass_cannot_hide_model_narration (test_supplied_objects.SuppliedObjectTests.test_u5_detector_subclass_cannot_hide_model_narration) ... ok
+test_u6_trace_changed_mid_commit_does_not_reach_the_record (test_supplied_objects.SuppliedObjectTests.test_u6_trace_changed_mid_commit_does_not_reach_the_record) ... ok
 test_boolean_sequence_is_rejected (test_temporal_bom.TemporalBomTests.test_boolean_sequence_is_rejected) ... ok
 test_corrupt_history_cannot_be_exported_as_a_bom (test_temporal_bom.TemporalBomTests.test_corrupt_history_cannot_be_exported_as_a_bom) ... ok
 test_current_bom_preserves_every_record_after_rollback (test_temporal_bom.TemporalBomTests.test_current_bom_preserves_every_record_after_rollback) ... ok
@@ -133,16 +153,16 @@ test_trace_cannot_predate_proposal (test_trace_schema.TraceSchemaTests.test_trac
 test_trace_digest_changes_when_any_bound_field_changes (test_trace_schema.TraceSchemaTests.test_trace_digest_changes_when_any_bound_field_changes) ... ok
 
 ----------------------------------------------------------------------
-Ran 133 tests in 0.180s
+Ran 153 tests in 0.195s
 
 OK
 
-=== LIVING SUPPLY-CHAIN SECURITY FALSIFICATION BATTERY v1.2.1 ===
-RELEASE DATE: 2026-12-16
+=== LIVING SUPPLY-CHAIN SECURITY FALSIFICATION BATTERY v1.2.2 ===
+RELEASE DATE: 2026-12-17
 VERDICT: PASS
-TESTS: 133  PASS: 133  FAIL: 0  ERROR: 0  SKIP: 0
+TESTS: 153  PASS: 153  FAIL: 0  ERROR: 0  SKIP: 0
 CLAIMS: 10  CLAIMS PASS: 10  MATRIX MISSING: 0
-EXECUTION RECEIPT SHA-256: 281ddf994d435badb2f1150bb634762bb7dfe9437d7ec53bdcc55a708de94ed4
+EXECUTION RECEIPT SHA-256: dc99c784f0ccb7109d4144455d152b1d5db7be35ba538393514966ff8ebf68b5
 
 CLAIM RESULTS:
 [PASS] INV-1 — No trace, no drift

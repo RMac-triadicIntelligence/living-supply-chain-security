@@ -94,8 +94,8 @@ def main() -> int:
 
     deterministic = {
         "battery": "living_supply_chain_security_battery_v1_1_3",
-        "release_version": "1.2.1",
-        "release_date": "2026-12-16",
+        "release_version": "1.2.2",
+        "release_date": "2026-12-17",
         "schema": "living-scs/execution-receipt/v1",
         "tests": {key: result.statuses[key]["status"] for key in sorted(result.statuses)},
         "claims": {item["id"]: item["status"] for item in claim_results},
@@ -129,8 +129,8 @@ def main() -> int:
     (REPORTS / "execution_receipt.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
     lines = [
-        "=== LIVING SUPPLY-CHAIN SECURITY FALSIFICATION BATTERY v1.2.1 ===",
-        "RELEASE DATE: 2026-12-16",
+        "=== LIVING SUPPLY-CHAIN SECURITY FALSIFICATION BATTERY v1.2.2 ===",
+        "RELEASE DATE: 2026-12-17",
         f"VERDICT: {verdict}",
         f"TESTS: {counts['tests']}  PASS: {counts['passed']}  FAIL: {counts['failed']}  ERROR: {counts['errors']}  SKIP: {counts['skipped']}",
         f"CLAIMS: {counts['claims']}  CLAIMS PASS: {counts['claims_passed']}  MATRIX MISSING: {counts['missing_matrix_tests']}",

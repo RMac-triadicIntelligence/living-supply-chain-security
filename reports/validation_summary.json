@@ -1,8 +1,8 @@
 {
-  "version": "1.2.1",
-  "release_date": "2026-12-16",
-  "python": "3.12.16",
-  "cryptography": "46.0.0",
+  "version": "1.2.2",
+  "release_date": "2026-12-17",
+  "python": "3.13.5",
+  "cryptography": "43.0.0",
   "battery": {
     "exit_code": 0,
     "claims": 10,
@@ -10,15 +10,15 @@
     "errors": 0,
     "failed": 0,
     "missing_matrix_tests": 0,
-    "passed": 133,
+    "passed": 153,
     "skipped": 0,
-    "tests": 133,
-    "receipt_sha256": "281ddf994d435badb2f1150bb634762bb7dfe9437d7ec53bdcc55a708de94ed4"
+    "tests": 153,
+    "receipt_sha256": "dc99c784f0ccb7109d4144455d152b1d5db7be35ba538393514966ff8ebf68b5"
   },
   "mutations": {
     "exit_code": 0,
-    "caught": 14,
-    "total": 14,
+    "caught": 19,
+    "total": 19,
     "baseline_unchanged": true
   },
   "previous_review": {
@@ -31,5 +31,5 @@
     "cases": 3,
     "expectations_met": 3
   },
-  "tested_core_sha256": "80cfa5728e067e5f709eaf8a200596387782e34b44bd556b15de9015895057c3"
+  "tested_core_sha256": "7ede503e5dee0f8e26ecdf21fcf4c85941c173a4e5c6b18d1000f216ecdc0828"
 }

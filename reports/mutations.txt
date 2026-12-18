@@ -127,6 +127,51 @@
       "errors": 0,
       "expected_test": "test_history_binding.HistoryBindingTests.test_t5_held_authorization_refused_after_state_restored",
       "test_status": "FAIL"
+    },
+    {
+      "mutation": "M15",
+      "target": "position capture removed (D-012 reverted)",
+      "caught": true,
+      "failed": 4,
+      "errors": 0,
+      "expected_test": "test_position_capture.PositionCaptureTests.test_always_equal_proposal_position_refused_after_restore",
+      "test_status": "FAIL"
+    },
+    {
+      "mutation": "M16",
+      "target": "envelope half of the position capture removed",
+      "caught": true,
+      "failed": 1,
+      "errors": 0,
+      "expected_test": "test_supplied_objects.SuppliedObjectTests.test_envelope_signed_for_another_position_is_refused_when_its_position_fields_answer_equal",
+      "test_status": "FAIL"
+    },
+    {
+      "mutation": "M17",
+      "target": "supplied-object check removed (D-025 reverted)",
+      "caught": true,
+      "failed": 13,
+      "errors": 2,
+      "expected_test": "test_supplied_objects.SuppliedObjectTests.test_s1_approval_for_one_change_cannot_be_spent_on_another",
+      "test_status": "FAIL"
+    },
+    {
+      "mutation": "M18",
+      "target": "exact-type test weakened to isinstance",
+      "caught": true,
+      "failed": 7,
+      "errors": 0,
+      "expected_test": "test_supplied_objects.SuppliedObjectTests.test_s2_expired_authorization_with_never_less_expiry_is_refused",
+      "test_status": "FAIL"
+    },
+    {
+      "mutation": "M19",
+      "target": "trace checked but the caller's object kept",
+      "caught": true,
+      "failed": 1,
+      "errors": 0,
+      "expected_test": "test_supplied_objects.SuppliedObjectTests.test_u6_trace_changed_mid_commit_does_not_reach_the_record",
+      "test_status": "FAIL"
     }
   ]
 }

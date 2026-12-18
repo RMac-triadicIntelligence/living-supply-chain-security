@@ -1,6 +1,6 @@
-# Living Supply-Chain Security v1.2.1
+# Living Supply-Chain Security v1.2.2
 
-**Release date: 2026-12-16**
+**Release date: 2026-12-17**
 
 An executable reference for an enforcement layer around systems that update
 their own state, configuration, or capability inventory.
@@ -14,11 +14,18 @@ agents. The same property is discussed under other names: external
 authorization, non-self-authorization, propose ≠ authorize, and separation of
 proposal from approval.
 
-v1.2.1 is a patch release on v1.2.0 (TQNM Lab decision D-012). It captures the
+v1.2.2 is a patch release candidate on v1.2.1 (TQNM Lab decision D-025). Commit
+refuses a proposal, trace or authorization envelope that is not exactly the
+engine's own class carrying exactly the declared built-in types, and then works
+only on its own copies, so a subclass that answers digest(), signed_body() or a
+comparison its own way can no longer show the signature one thing and the
+checks another. It records its own 153-test execution receipt.
+
+v1.2.1 was a patch release on v1.2.0 (TQNM Lab decision D-012). It captures the
 history-position fields of the proposal and the authorization envelope once as
 built-in values before commit compares them, so a position field that is an
 int/str subclass with inconsistent comparisons cannot pass the history-position
-check. It records its own 133-test execution receipt.
+check. It recorded a 133-test receipt.
 
 v1.2.0 added history-position binding (TQNM Lab decision D-008): every proposal
 and authorization carries the record count and last record hash at issuance,
@@ -38,6 +45,7 @@ under history/submitted-v1.1.2.zip.
 
 ## Security changes
 
+- Refuse supplied objects that are not exactly the engine's own types, and work on engine-owned copies (v1.2.2).
 - Capture the history-position fields as built-in values before comparing them (v1.2.1).
 - Bind each authorization to its exact history position (v1.2.0).
 - Capture the supplied mutation once as plain JSON data inside the boundary (v1.1.4).
@@ -66,17 +74,17 @@ python tools/review_probes_v1_1_1.py .
 python tools/review_probe_byte_conversion.py .
 ~~~
 
-Expected results: 133/133 battery tests; 10/10 mapped groups; 14/14 mutation
+Expected results: 153/153 battery tests; 10/10 mapped groups; 19/19 mutation
 checks caught with baseline_unchanged true; 6/6 previous review probes;
 3/3 byte-conversion probe expectations met. All commands exit 0.
 
-**Claim coverage.** The claim-test matrix binds 60 of the 133 tests to the ten
-claim groups (61 matrix entries; one test backs two groups). The remaining 73 are regression and internal-consistency tests
+**Claim coverage.** The claim-test matrix binds 80 of the 153 tests to the ten
+claim groups (81 matrix entries; one test backs two groups). The remaining 73 are regression and internal-consistency tests
 that back no stated claim. They are not defects and they are not evidence for
 any claim group. To evaluate a specific property, read the tests the matrix
 names for it rather than the suite total.
 
-Package metadata and the current receipt identify v1.2.1. The battery directory
+Package metadata and the current receipt identify v1.2.2. The battery directory
 keeps its v1_1_3 name so that paths, tools and earlier reviews stay stable. Historical v1.1.2 references identify the retained predecessor.
 
 ## Package contents

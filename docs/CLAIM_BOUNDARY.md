@@ -1,9 +1,9 @@
-# Claim boundary — v1.2.1 — 2026-12-16
+# Claim boundary — v1.2.2 — 2026-12-17
 
 ## What the current checks establish
 
-The supplied reference implementation passes 133 named tests and ten mapped
-test groups at the source hashes in its current receipt. Fourteen bounded
+The supplied reference implementation passes 153 named tests and ten mapped
+test groups at the source hashes in its current receipt. Nineteen bounded
 mutations are caught on disposable copies. The six earlier review probes and
 all three byte-conversion probe expectations pass. See VALIDATION.md.
 
@@ -22,7 +22,8 @@ another to the fence; a scripted value (probe A2) cannot change what lands. A
 mutation that is not a plain JSON object is refused. Other proposal fields are
 expected to be the engine's own frozen types; str or int subclasses with custom
 behavior in those fields were not probed when v1.1.4 was written; v1.2.1
-captures the history-position fields the same way (see below).
+captures the history-position fields the same way, and v1.2.2 refuses such
+subclasses in every other field (see below).
 
 ## History-position binding (v1.2.0)
 
@@ -52,6 +53,36 @@ An int/str subclass whose __eq__/__ne__ answers inconsistently therefore cannot
 make a held authorization pass the history-position check (TQNM Lab D-012
 probe, 2026-12-16). The threat model is the in-process one of probes A3/A4:
 caller-supplied Python objects reaching commit in the same process.
+
+## Supplied objects (v1.2.2)
+
+Commit refuses a proposal, trace or authorization envelope that is not exactly
+the engine's own class, or that carries any instance attribute other than its
+declared fields. The same holds for each evidence item and for the
+interpretation inside the proposal. Every field must be exactly the declared
+built-in type: a plain str; a plain int (bool is refused); a plain int or float
+for the four interpretation scores; a Decision or ProposalStatus value; a plain
+tuple of plain strings; or None where a reference is optional. Evidence values
+and the interpretation output must be made only of plain dict, list, tuple, str,
+int, float, bool and None, nested at most 64 deep. The reason argument must be a
+plain str. Three fields are captured rather than refused, as before: the
+mutation (v1.1.4) and the two history-position fields (v1.2.1).
+
+After these checks commit works only on its own copies, built from one read of
+each field. The signature, binding, expiry, scope, replay and history checks and
+the commit record read those copies, never the caller's objects, so an object
+changed after the checks cannot reach them.
+
+This closes the 2026-12-16 probes S1 to S5, T1, T2 and T3b and the 2026-12-17
+probes U1, U4, U5 and U6 (see CHANGELOG.md). The threat model is the in-process
+one of probes A3/A4 and D-012. It does not make this Python API an isolation
+boundary: code in the same process can still replace the engine's classes or
+reach its private fields, as stated under the artifact contract below.
+
+The check is at commit only. make_trace, the reference signer and the export
+helpers still read what they are given. Not probed: a real second thread (the
+U6 test uses a callback from the clock as a stand-in), free-threaded Python
+builds, and edits to the engine's own classes or enum members.
 
 ## Artifact and adapter contract
 

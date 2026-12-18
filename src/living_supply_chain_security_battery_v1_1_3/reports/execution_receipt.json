@@ -32,6 +32,11 @@
           "detail": "",
           "status": "PASS",
           "test": "test_trace_schema.TraceSchemaTests.test_duplicate_evidence_is_rejected"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_u5_detector_subclass_cannot_hide_model_narration"
         }
       ]
     },
@@ -88,6 +93,21 @@
           "detail": "",
           "status": "PASS",
           "test": "test_lineage_rollback.LineageRollbackTests.test_history_verifies_after_multiple_authorized_transitions"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_u1_trace_with_a_digest_attribute_on_the_instance_is_refused"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_u4_reason_must_be_a_plain_string"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_u6_trace_changed_mid_commit_does_not_reach_the_record"
         }
       ]
     },
@@ -140,6 +160,16 @@
           "detail": "",
           "status": "PASS",
           "test": "test_state_schema.StateSchemaTests.test_homoglyph_organ_root_is_refused"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_t1_signed_refuse_cannot_become_a_commit_through_an_envelope_subclass"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_u2_envelope_with_a_signed_body_attribute_on_the_instance_is_refused"
         }
       ]
     },
@@ -177,6 +207,76 @@
           "detail": "",
           "status": "PASS",
           "test": "test_history_binding.HistoryBindingTests.test_envelope_position_must_match_the_proposal"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_position_capture.PositionCaptureTests.test_always_equal_proposal_position_refused_after_restore"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_position_capture.PositionCaptureTests.test_always_equal_proposal_and_envelope_position_refused_after_restore"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_position_capture.PositionCaptureTests.test_stateful_proposal_position_refused_after_restore"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_position_capture.PositionCaptureTests.test_always_equal_envelope_position_refused_after_restore"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_position_capture.PositionCaptureTests.test_plain_subclasses_at_current_position_still_commit"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_envelope_signed_for_another_position_is_refused_when_its_position_fields_answer_equal"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_s1_approval_for_one_change_cannot_be_spent_on_another"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_s2_expired_authorization_with_never_less_expiry_is_refused"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_s3_future_dated_authorization_with_never_greater_issue_time_is_refused"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_s4_wrong_scope_with_always_equal_scope_is_refused"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_s5_another_organisms_approval_is_refused"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_t2_held_authorization_cannot_be_replayed_through_an_envelope_subclass"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_t3b_proposal_subclass_with_always_equal_result_digests_is_refused"
+        },
+        {
+          "detail": "",
+          "status": "PASS",
+          "test": "test_supplied_objects.SuppliedObjectTests.test_u3_proposal_with_a_digest_attribute_on_the_instance_is_refused"
         }
       ]
     },
@@ -395,30 +495,30 @@
     "errors": 0,
     "failed": 0,
     "missing_matrix_tests": 0,
-    "passed": 133,
+    "passed": 153,
     "skipped": 0,
-    "tests": 133
+    "tests": 153
   },
-  "execution_receipt_sha256": "281ddf994d435badb2f1150bb634762bb7dfe9437d7ec53bdcc55a708de94ed4",
-  "generated_utc": "2026-12-16T19:06:17.105152+00:00",
+  "execution_receipt_sha256": "dc99c784f0ccb7109d4144455d152b1d5db7be35ba538393514966ff8ebf68b5",
+  "generated_utc": "2026-12-17T12:35:24.438351+00:00",
   "interpretation": "PASS means the supplied reference implementation satisfied every discovered test and every mapped test group. It is executable evidence, not a formal proof or a production certification.",
   "missing_matrix_tests": [],
-  "release_date": "2026-12-16",
-  "release_version": "1.2.1",
+  "release_date": "2026-12-17",
+  "release_version": "1.2.2",
   "schema": "living-scs/execution-receipt/v1",
   "source_manifest": {
     "AUTHORS.md": "8643ee5626164adf53d5379d085c32c1202b0aaa9696a73e22d0dd2f3e4a8259",
-    "README.md": "196b42cb9b9a3b5f895b9ee31e6e97822f61611a92e999f10d5bd73a1555309a",
-    "TEST_PLAN.md": "4c09a063003948b589cf6ae589f0007438421451a0e4c34911cac0cf88bce4e8",
-    "claim_test_matrix.yaml": "818544fa00467ff1e2b2139b2ed893a529f38c6c369ae756daf2f95018f1d199",
+    "README.md": "8af19f1b3dc8d17adcb249f901cb8cf97a0185c02dc28710ec3d70d7ac037b16",
+    "TEST_PLAN.md": "9ca14f66a5100f43d232d5b2072a375f0ef53c315cfbfa6d4894caa98a3ce4ec",
+    "claim_test_matrix.yaml": "13bf1ad1c86c7c8bffc3133db74e126ef4585beb6109c185b34cca55c7149cac",
     "external_targets/README.md": "5181a1f1a51cfcc9b0a2ec7d81a9a743cad10811edcd52ab5658fab12c2959e1",
     "external_targets/import_historical_report.py": "591929a439cb16f852794656d62c8ab47392a352add4dabbd333e5931db046c2",
     "fixtures/sample_transition.json": "ffc9b0f5568c6cbb8fc389e8235c3a1678cf1aec51334219c3cd2a40080416ad",
-    "living_scs/__init__.py": "8e714b20c243591c1d6f5e23d1de3d6fe268d24ac25c967c126c50547aba2a00",
-    "living_scs/core.py": "80cfa5728e067e5f709eaf8a200596387782e34b44bd556b15de9015895057c3",
+    "living_scs/__init__.py": "199ae581e69a1cf7b07ae4565de73785f2d7200b21fa37dc0c0a4f71b20f58e0",
+    "living_scs/core.py": "7ede503e5dee0f8e26ecdf21fcf4c85941c173a4e5c6b18d1000f216ecdc0828",
     "living_scs/fixtures.py": "03c20a9319b39898502b4585b8e592b5c2b6d1793cef9d8e9debb4056f61143a",
     "requirements.txt": "e694c9f1e9be3eab5524d866c26eb518df953b371ea708a174e200f22e623c07",
-    "run_all.py": "005400e8ecc068573a52968fbad4635af8d56f3d5c93215c088ce148f4ae8849",
+    "run_all.py": "386b406d39ca344da5c5b9f008360997aaec3dc44573dd8b61096970386e14fc",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/test_adversarial_fence.py": "35d3c6e4dde878a87041a84493e3f35001e375a9c4297aabf25655f06ace2f3a",
     "tests/test_artifact_snapshot.py": "47f7c623c27586781c795780ac8805334e4821abd06c8b9bcd98c48a09d5f194",
@@ -435,6 +535,7 @@
     "tests/test_position_capture.py": "940648eb227c06edf7ac5fb35088ecef73f0292efe129ce8e2631fdd3361f106",
     "tests/test_review_gaps.py": "92d790a33407fb76f84aa6c048308b04786d1175d38ba7a3b122672f53d9dd87",
     "tests/test_state_schema.py": "db5af9367b3518a42d5f72983e5e4500f688624432bebf99dd9d80620fbcc072",
+    "tests/test_supplied_objects.py": "105a17cbc2e7b3b93fd3c02cbfd27a1b6a8bb150ef29d8bbb285c36fe4afc4c0",
     "tests/test_temporal_bom.py": "5738b809544aec714af21d9120b79b4c6ecdb62b8c6e941d0b019960b951b78e",
     "tests/test_trace_schema.py": "128e29dc40ef458e10881c6c7510ebac92af9e068828614e36ffd69857889906"
   },
@@ -551,6 +652,26 @@
     "test_state_schema.StateSchemaTests.test_signed_maturity_sibling_is_refused": "PASS",
     "test_state_schema.StateSchemaTests.test_signed_organs_sibling_is_refused": "PASS",
     "test_state_schema.StateSchemaTests.test_signed_unknown_root_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_captured_fields_still_accept_harmless_subclasses": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_envelope_signed_for_another_position_is_refused_when_its_position_fields_answer_equal": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_field_table_names_every_field_of_every_supplied_class": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_harmless_subclasses_elsewhere_are_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_nested_evidence_and_interpretation_objects_must_be_exact": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_plain_objects_still_commit_and_keep_their_digests": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_s1_approval_for_one_change_cannot_be_spent_on_another": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_s2_expired_authorization_with_never_less_expiry_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_s3_future_dated_authorization_with_never_greater_issue_time_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_s4_wrong_scope_with_always_equal_scope_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_s5_another_organisms_approval_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_t1_signed_refuse_cannot_become_a_commit_through_an_envelope_subclass": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_t2_held_authorization_cannot_be_replayed_through_an_envelope_subclass": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_t3b_proposal_subclass_with_always_equal_result_digests_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_u1_trace_with_a_digest_attribute_on_the_instance_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_u2_envelope_with_a_signed_body_attribute_on_the_instance_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_u3_proposal_with_a_digest_attribute_on_the_instance_is_refused": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_u4_reason_must_be_a_plain_string": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_u5_detector_subclass_cannot_hide_model_narration": "PASS",
+    "test_supplied_objects.SuppliedObjectTests.test_u6_trace_changed_mid_commit_does_not_reach_the_record": "PASS",
     "test_temporal_bom.TemporalBomTests.test_boolean_sequence_is_rejected": "PASS",
     "test_temporal_bom.TemporalBomTests.test_corrupt_history_cannot_be_exported_as_a_bom": "PASS",
     "test_temporal_bom.TemporalBomTests.test_current_bom_preserves_every_record_after_rollback": "PASS",
